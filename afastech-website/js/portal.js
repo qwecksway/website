@@ -225,7 +225,11 @@
     host.replaceChildren();
     if (!documentRecord) return;
     var signed = await client.storage.from("school-timetables").createSignedUrl(documentRecord.file_path, 300);
-    if (signed.error) throw signed.error;
+    if (signed.error) {
+      console.error("Student timetable PDF could not be opened.", signed.error);
+      showEmptyState(document.getElementById("student-timetable-status"), "The current timetable PDF is temporarily unavailable.");
+      return;
+    }
     var link = document.createElement("a");
     link.className = "btn btn-primary";
     link.href = signed.data.signedUrl;
@@ -248,8 +252,12 @@
       client.rpc("student_list_my_transcript_entries"),
       client.from("class_timetable_documents").select("title, file_name, file_path, published_at").order("published_at", { ascending: false }).limit(1).maybeSingle()
     ]);
-    var error = results.find(function (result) { return result.error; });
+    var error = results.slice(0, 6).find(function (result) { return result.error; });
     if (error) throw error.error;
+    if (results[6].error) {
+      console.error("Student timetable document could not be loaded.", results[6].error);
+      showEmptyState(document.getElementById("student-timetable-status"), "The timetable PDF could not be loaded. Your other school information remains available.");
+    }
 
     var record = results[0].data;
     document.querySelector("[data-student-programme]").textContent = "Not set";
@@ -314,7 +322,7 @@
       function (row) { return row.academic_year_name; }
     ]);
     await renderStudentTranscript(client, document.getElementById("student-transcripts"), results[5].data || [], record);
-    await renderStudentTimetableDocument(client, results[6].data);
+    await renderStudentTimetableDocument(client, results[6].error ? null : results[6].data);
     renderAnnouncements(results[3].data || []);
     if (!record) showEmptyState(document.getElementById("student-data-status"), "Your school record has not been added yet.");
     if (!results[1].data.length) showEmptyState(document.getElementById("student-timetable-status"), "No timetable entries are available.");
