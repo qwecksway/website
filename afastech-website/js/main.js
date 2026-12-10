@@ -28,6 +28,126 @@
     });
   }
 
+  function initializeInstitutionalMenu() {
+    var header = document.querySelector(".site-header");
+    var actions = header && header.querySelector(".nav-actions");
+    if (!header || !actions) return;
+
+    var trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "institutional-menu-trigger";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", "institutional-menu");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.innerHTML = '<span class="menu-trigger-icon" aria-hidden="true"><i></i><i></i></span><span>Menu</span>';
+    if (toggle) toggle.replaceWith(trigger);
+    else actions.appendChild(trigger);
+
+    var dialog = document.createElement("div");
+    dialog.id = "institutional-menu";
+    dialog.className = "institutional-menu";
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-label", "Site navigation menu");
+    dialog.hidden = true;
+    dialog.innerHTML =
+      '<div class="institutional-menu-backdrop" data-menu-close></div>' +
+      '<div class="institutional-menu-panel">' +
+        '<div class="institutional-menu-top">' +
+          '<a class="institutional-menu-brand" href="index.html"><img src="assets/afastech-crest.jpg" alt=""><span><strong>AFASTECH</strong><small>Afadjato Senior High Technical School</small></span></a>' +
+          '<button class="institutional-menu-close" type="button" aria-label="Close menu" data-menu-close><span aria-hidden="true">&times;</span> Close</button>' +
+        '</div>' +
+        '<div class="institutional-menu-body">' +
+          '<nav class="institutional-menu-tabs" aria-label="Main sections">' +
+            '<button type="button" data-menu-tab="academics" aria-expanded="true">Academics</button>' +
+            '<button type="button" data-menu-tab="admissions" aria-expanded="false">Admissions</button>' +
+            '<button type="button" data-menu-tab="school" aria-expanded="false">School Life</button>' +
+            '<button type="button" data-menu-tab="media" aria-expanded="false">News &amp; Events</button>' +
+          '</nav>' +
+          '<div class="institutional-menu-content">' +
+            '<section class="institutional-menu-section is-active" data-menu-section="academics">' +
+              '<p class="institutional-menu-kicker">AFASTECH</p><h2>Academics</h2>' +
+              '<a class="institutional-menu-feature" href="programmes.html">Explore all programmes <span aria-hidden="true">&rarr;</span></a>' +
+              '<div class="institutional-menu-accordion">' +
+                '<details open><summary>Our programmes</summary><div><a href="programmes.html#agric">Agricultural Science</a><a href="programmes.html#business">Business</a><a href="programmes.html#technical">Technical Skills</a><a href="programmes.html">General Arts &amp; Home Economics</a></div></details>' +
+                '<details><summary>Student resources</summary><div><a href="portal-student.html">Student Portal</a><a href="first-year-registration.html">First Year Registration</a><a href="downloads/">Downloads</a></div></details>' +
+                '<details><summary>Staff resources</summary><div><a href="portal-staff.html">Staff Portal</a><a href="events.html">School calendar and events</a></div></details>' +
+              '</div>' +
+            '</section>' +
+            '<section class="institutional-menu-section" data-menu-section="admissions" hidden>' +
+              '<p class="institutional-menu-kicker">JOIN AFASTECH</p><h2>Admissions</h2>' +
+              '<a class="institutional-menu-feature" href="admissions.html">Start an application <span aria-hidden="true">&rarr;</span></a>' +
+              '<div class="institutional-menu-accordion">' +
+                '<details open><summary>Apply</summary><div><a href="admissions.html">Application process</a><a href="first-year-registration.html">First Year Subject Registration</a></div></details>' +
+                '<details><summary>Before you apply</summary><div><a href="programmes.html">Choose a programme</a><a href="contact.html">Admissions enquiries</a></div></details>' +
+              '</div>' +
+            '</section>' +
+            '<section class="institutional-menu-section" data-menu-section="school" hidden>' +
+              '<p class="institutional-menu-kicker">OUR COMMUNITY</p><h2>School Life</h2>' +
+              '<a class="institutional-menu-feature" href="about.html">Discover AFASTECH <span aria-hidden="true">&rarr;</span></a>' +
+              '<div class="institutional-menu-accordion">' +
+                '<details open><summary>About the school</summary><div><a href="about.html">History and identity</a><a href="about.html#leadership">Leadership</a><a href="about.html">Values and mission</a></div></details>' +
+                '<details><summary>Visit and contact</summary><div><a href="contact.html">Contact AFASTECH</a><a href="contact.html">Location and directions</a></div></details>' +
+              '</div>' +
+            '</section>' +
+            '<section class="institutional-menu-section" data-menu-section="media" hidden>' +
+              '<p class="institutional-menu-kicker">STAY INFORMED</p><h2>News &amp; Events</h2>' +
+              '<a class="institutional-menu-feature" href="news.html">Read the latest news <span aria-hidden="true">&rarr;</span></a>' +
+              '<div class="institutional-menu-accordion">' +
+                '<details open><summary>School updates</summary><div><a href="news.html">News and media</a><a href="events.html">Upcoming events</a></div></details>' +
+              '</div>' +
+            '</section>' +
+          '</div>' +
+          '<aside class="institutional-menu-quick"><p>Quick links</p><a href="portal-student.html">Student Portal</a><a href="portal-staff.html">Staff Portal</a><a href="admissions.html">Apply Now</a><a href="contact.html">Contact</a></aside>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(dialog);
+
+    var lastFocused = null;
+    function openMenu() {
+      lastFocused = document.activeElement;
+      dialog.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      document.body.classList.add("menu-open");
+      dialog.querySelector(".institutional-menu-close").focus();
+    }
+    function closeMenu() {
+      dialog.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
+      if (lastFocused) lastFocused.focus();
+    }
+    trigger.addEventListener("click", openMenu);
+    dialog.querySelectorAll("[data-menu-close]").forEach(function (control) {
+      control.addEventListener("click", closeMenu);
+    });
+    dialog.querySelectorAll("[data-menu-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var sectionName = tab.getAttribute("data-menu-tab");
+        dialog.querySelectorAll("[data-menu-tab]").forEach(function (item) {
+          item.setAttribute("aria-expanded", item === tab ? "true" : "false");
+        });
+        dialog.querySelectorAll("[data-menu-section]").forEach(function (section) {
+          var active = section.getAttribute("data-menu-section") === sectionName;
+          section.hidden = !active;
+          section.classList.toggle("is-active", active);
+        });
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (dialog.hidden) return;
+      if (event.key === "Escape") closeMenu();
+      if (event.key !== "Tab") return;
+      var focusable = Array.prototype.slice.call(dialog.querySelectorAll("a, button, summary"))
+        .filter(function (element) { return !element.closest("[hidden]"); });
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  }
+  initializeInstitutionalMenu();
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
