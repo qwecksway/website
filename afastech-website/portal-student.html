@@ -60,13 +60,14 @@
 
       <form id="portal-login" data-portal="student">
         <div class="field">
-          <label for="portalId">CassRefID or school email</label>
-          <input type="text" id="portalId" name="portalId" autocomplete="username" required>
-          <small>New student accounts sign in using the CassRefID provided by the school.</small>
+          <label for="portalId">CassRefID</label>
+          <input type="text" id="portalId" name="portalId" autocomplete="username" autocapitalize="characters" maxlength="12" pattern="[A-Za-z0-9]{12}" required placeholder="Enter your 12-character RefID">
+          <small>Use the RefID issued by the school.</small>
         </div>
         <div class="field">
           <label for="portalPass">Password</label>
           <input type="password" id="portalPass" name="portalPass" autocomplete="current-password" required>
+          <small>Your initial password is the first four letters of your surname, starting with a capital, followed by your birth year. Example: Gods1992.</small>
         </div>
         <button class="btn btn-primary btn-block" type="submit">Sign In</button>
       </form>

@@ -45,6 +45,7 @@
         <li><a href="#view-fees"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.3 0-2.3-.4-2.8-1.2M12 6v2M12 16v2"/></svg><span>Finance</span></a></li>
         <li><a href="#view-attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg><span>Attendance</span></a></li>
         <li><a href="#view-houses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>House Management</span></a></li>
+        <li><a href="#view-timetables"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg><span>Timetables</span></a></li>
         <li><a href="#view-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Content</span></a></li>
         <li><a href="#view-reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports &amp; Analytics</span></a></li>
         <li><a href="#view-users"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>User Management</span></a></li>
@@ -253,7 +254,7 @@
           <div class="sr-head">
             <div>
               <h2 id="sr-add-heading">Add students</h2>
-              <p>Each student receives a unique generated password and signs in with their CassRefID. Passwords are not emailed or stored in the portal; download the credential file once and hand it out privately.</p>
+              <p>Students sign in with their CassRefID. Their temporary password is the first four letters of their surname (first letter capitalized) followed by their birth year. They must then change it. Download the credential file and hand it out privately.</p>
             </div>
             <div class="sr-head-actions"><button type="button" class="btn btn-outline" data-sr-back>&larr; Back to Students</button></div>
           </div>
@@ -316,7 +317,7 @@
           </form>
 
           <div id="sr-bulk-panel" role="tabpanel" hidden>
-            <p>Upload a CSV or tab-separated file with exactly these columns: <strong>CassRefID, First Name, Other Names, Last Name, DOB, LEARNING_AREA, YearOfEntry</strong>. Other Names and DOB may be left blank. DOB may be YYYY-MM-DD or DD/MM/YYYY. LEARNING_AREA must be AGRIC, G.ARTS, TECHNICAL, HOME ECONOMICS or BUSINESS. The year (Year 1, 2 or 3) is chosen below. Gender, residency, guardian, photo and the rest can be added later from each student's record.</p>
+            <p>Upload a CSV or tab-separated file with exactly these columns: <strong>CassRefID, First Name, Other Names, Last Name, DOB, LEARNING_AREA, YearOfEntry</strong>. Other Names may be left blank. Last Name and DOB are required. DOB may be YYYY-MM-DD or DD/MM/YYYY. LEARNING_AREA must be AGRIC, G.ARTS, TECHNICAL, HOME ECONOMICS or BUSINESS. The year (Year 1, 2 or 3) is chosen below.</p>
             <button id="sr-template-download" class="btn btn-outline" type="button">Download CSV template</button>
             <form id="admin-student-import-form" style="margin-top:1rem;">
               <div class="field">
@@ -607,12 +608,35 @@
           </div>
         </section>
         <section id="view-content" class="dashboard-view" data-dashboard-view hidden>
-          <p class="admin-eyebrow">Content</p>
-          <h1>Website content</h1>
-          <p class="admin-lede">News, notices, events, gallery and downloads.</p>
-          <div class="card admin-empty">
-            <h3>Content management is not connected yet</h3>
-            <p>News and events are currently written directly in the website pages. A content table and editor can be added so they can be managed from here.</p>
+          <div class="admin-content-heading"><div><p class="admin-eyebrow">Content</p><h1>Website &amp; portal content</h1><p class="admin-lede">Publish school news, events, and announcements for staff or students.</p></div></div>
+          <div class="admin-content-layout">
+            <form id="admin-content-form" class="card admin-content-form">
+              <div class="field"><label for="admin-content-kind">Content type</label><select id="admin-content-kind" required><option value="news">News story</option><option value="event">School event</option><option value="announcement">Portal announcement</option></select></div>
+              <div id="admin-announcement-audience" class="field" hidden><label for="admin-content-audience">Announcement audience</label><select id="admin-content-audience"></select></div>
+              <div class="field"><label for="admin-content-title">Title</label><input id="admin-content-title" type="text" maxlength="180" required></div>
+              <div class="field"><label for="admin-content-body">Summary or announcement</label><textarea id="admin-content-body" rows="6" maxlength="2000" required></textarea></div>
+              <div id="admin-event-fields" class="admin-inline-fields" hidden>
+                <div class="field"><label for="admin-content-date">Event date</label><input id="admin-content-date" type="date"></div>
+                <div class="field"><label for="admin-content-time">Time</label><input id="admin-content-time" type="text" maxlength="80" placeholder="e.g. 9:00 AM"></div>
+                <div class="field admin-field-wide"><label for="admin-content-location">Location</label><input id="admin-content-location" type="text" maxlength="160"></div>
+              </div>
+              <div id="admin-content-link-field" class="field"><label for="admin-content-link">Optional link</label><input id="admin-content-link" type="url" maxlength="500" placeholder="https://"></div>
+              <button class="btn btn-primary" type="submit">Publish now</button>
+              <p id="admin-content-status" class="alert" role="status"></p>
+            </form>
+            <section class="card admin-content-library" aria-labelledby="admin-content-library-title"><div class="admin-section-heading"><h2 id="admin-content-library-title">Published content</h2><p>News and events appear on the public website. Announcements appear in the selected portal.</p></div><div id="admin-content-list" class="admin-content-list"></div></section>
+          </div>
+        </section>
+        <section id="view-timetables" class="dashboard-view" data-dashboard-view hidden>
+          <p class="admin-eyebrow">Academics</p><h1>Class timetables</h1><p class="admin-lede">Upload one PDF per class. Students assigned to that class receive it automatically in their Academics portal.</p>
+          <div class="admin-content-layout">
+            <form id="admin-timetable-form" class="card admin-content-form">
+              <div class="field"><label for="admin-timetable-title">Timetable title</label><input id="admin-timetable-title" type="text" maxlength="180" required placeholder="e.g. First semester timetable"></div>
+              <div class="admin-inline-fields"><div class="field"><label for="admin-timetable-year">Academic year</label><select id="admin-timetable-year" required></select></div><div class="field"><label for="admin-timetable-class">Class</label><select id="admin-timetable-class" required></select></div></div>
+              <div class="field"><label for="admin-timetable-file">Timetable PDF</label><input id="admin-timetable-file" type="file" accept="application/pdf,.pdf" required><small>PDF only, maximum 15 MB. Re-uploading replaces the current timetable for this class.</small></div>
+              <button class="btn btn-primary" type="submit">Upload &amp; distribute</button><p id="admin-timetable-status" class="alert" role="status"></p>
+            </form>
+            <section class="card admin-content-library" aria-labelledby="admin-timetable-list-title"><div class="admin-section-heading"><h2 id="admin-timetable-list-title">Published timetables</h2><p>Access follows the student's current academic class assignment.</p></div><div id="admin-timetable-list" class="admin-content-list"></div></section>
           </div>
         </section>
         <section id="view-reports" class="dashboard-view" data-dashboard-view hidden>
@@ -647,7 +671,7 @@
           </div>
           <section class="card" id="provisioning">
             <h3>Account setup</h3>
-            <p>Student accounts are invited through Supabase Authentication, then assigned the Student role in Portal accounts above. Use Add a staff member or teacher under Teachers &amp; Staff to create Staff Portal accounts directly.</p>
+            <p>Create student accounts under Students. Use Reset password when a student requests help; the temporary password becomes the first four letters of their surname plus their birth year. Verify their identity before resetting it. Use Add a staff member or teacher under Teachers &amp; Staff to create Staff Portal accounts.</p>
             <p><strong>Super Admin access cannot be granted from this page.</strong> The first Super Admin must be provisioned by an existing trusted database operator.</p>
           </section>
         </section>      </div>
@@ -664,7 +688,8 @@
 <script src="js/student-records.js"></script>
 <script src="js/fee-statements.js?v=6"></script>
 <script src="js/first-year-admin.js"></script>
-<script src="js/portal.js?v=10"></script>
+<script src="js/content-manager.js?v=1"></script>
+<script src="js/portal.js?v=12"></script>
 <script src="js/transcript-import.js?v=2"></script>
 <script src="js/batch-scores.js?v=2"></script>
 </body>

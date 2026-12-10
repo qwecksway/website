@@ -6,8 +6,6 @@ const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") || "")
   .filter(Boolean);
 const schoolCode = "0071007";
 const studentLoginDomain = "students.afastech.invalid";
-const passwordFirstCharacterAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-const passwordAlphabet = passwordFirstCharacterAlphabet + "-_";
 
 function response(body: Record<string, unknown>, status: number, origin: string) {
   return new Response(JSON.stringify(body), {
@@ -23,15 +21,15 @@ function response(body: Record<string, unknown>, status: number, origin: string)
   });
 }
 
-function generatedPassword() {
-  const bytes = new Uint8Array(24);
-  crypto.getRandomValues(bytes);
-  return passwordFirstCharacterAlphabet[bytes[0] % passwordFirstCharacterAlphabet.length] +
-    Array.from(bytes.slice(1), (byte) => passwordAlphabet[byte % passwordAlphabet.length]).join("");
-}
-
 function studentLoginEmail(indexNumber: string) {
   return `refid-${indexNumber.toLowerCase()}@${studentLoginDomain}`;
+}
+
+function studentInitialPassword(lastName: string, dateOfBirth: string | null) {
+  const letters = lastName.replace(/[^A-Za-z]/g, "");
+  if (!letters || !dateOfBirth) return "";
+  const prefix = (letters.slice(0, 1).toUpperCase() + letters.slice(1, 4).toLowerCase());
+  return `${prefix}${dateOfBirth.slice(0, 4)}`;
 }
 
 const LEARNING_AREAS: Record<string, string> = {
@@ -158,8 +156,8 @@ Deno.serve(async (request) => {
     if (rowSchoolCode !== schoolCode) {
       return response({ error: `Roster row ${index + 1} has an unexpected school code.` }, 400, requestOrigin);
     }
-    if (fullName.length < 1 || fullName.length > 120) {
-      return response({ error: `Roster row ${index + 1} has an invalid student name.` }, 400, requestOrigin);
+    if (fullName.length < 1 || fullName.length > 120 || !lastName || !dateOfBirth) {
+      return response({ error: `Roster row ${index + 1} needs a student surname and date of birth for the initial password.` }, 400, requestOrigin);
     }
     if (!/^[A-Z0-9]{12}$/.test(indexNumber)) {
       return response({ error: `Roster row ${index + 1} has an invalid CassRefID.` }, 400, requestOrigin);
@@ -305,7 +303,13 @@ Deno.serve(async (request) => {
   for (let index = 0; index < students.length; index += 1) {
     const student = students[index];
     const email = studentLoginEmail(student.index_number);
-    const password = generatedPassword();
+    const password = studentInitialPassword(student.last_name, student.date_of_birth);
+    if (!password) {
+      const rollbackComplete = await rollbackCreatedUsers();
+      return response({
+        error: `Student account creation needs a surname and date of birth at roster row ${index + 1}. ${rollbackMessage(rollbackComplete)}`,
+      }, 422, requestOrigin);
+    }
     const { data: created, error: createError } = await admin.auth.admin.createUser({
       email,
       password,
@@ -327,7 +331,7 @@ Deno.serve(async (request) => {
 
     const { data: updatedProfile, error: roleError } = await admin
       .from("profiles")
-      .update({ role: "student", full_name: student.full_name })
+      .update({ role: "student", full_name: student.full_name, must_change_password: true })
       .eq("id", created.user.id)
       .is("role", null)
       .select("id")

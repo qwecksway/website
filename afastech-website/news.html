@@ -64,7 +64,7 @@
 
   <section>
     <div class="container">
-      <div class="grid grid-3">
+      <div class="grid grid-3" data-static-news>
 
         <article class="card news-card">
           <span class="tag tag-gold">Admissions</span>
@@ -115,6 +115,7 @@
         </article>
 
       </div>
+      <div class="grid grid-3" data-managed-news hidden aria-live="polite"></div>
     </div>
   </section>
 
@@ -153,5 +154,8 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/content-manager.js?v=1"></script>
 </body>
 </html>

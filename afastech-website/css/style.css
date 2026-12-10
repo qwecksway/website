@@ -2994,6 +2994,152 @@ section {
   box-shadow: 0 0 0 3px rgba(60, 115, 80, 0.11);
 }
 
+/* School identity refresh: neutral surfaces, forest structure, restrained gold detail. */
+:root {
+  --paper: #f7f5ef;
+  --paper-dim: #eeeae0;
+  --ink: #202820;
+  --line: #d9d5c8;
+  --radius: 6px;
+}
+
+:is(h1, h2, h3, h4) { letter-spacing: 0; }
+
+.site-header {
+  border-bottom-color: var(--line);
+  background: #fff;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.btn { border-radius: 5px; }
+.btn-primary { box-shadow: none; }
+.btn-primary:hover { box-shadow: 0 5px 14px rgba(18, 40, 28, 0.14); }
+
+.hero,
+.page-hero {
+  background: linear-gradient(110deg, var(--forest-900), var(--forest-700));
+}
+
+.card,
+.form-card,
+.programme-card {
+  border-color: var(--line);
+  border-radius: 7px;
+  box-shadow: 0 5px 18px rgba(18, 40, 28, 0.05);
+}
+
+.card:hover,
+.form-card:hover,
+.programme-card:hover {
+  border-color: #c7c8b9;
+  box-shadow: 0 8px 22px rgba(18, 40, 28, 0.07);
+}
+
+.field input,
+.field select,
+.field textarea {
+  border-color: #cccbbf;
+  border-radius: 4px;
+}
+
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .site-header,
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .announce-bar,
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .site-footer {
+  display: none;
+}
+
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-shell {
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+  background:
+    linear-gradient(90deg, rgba(18, 40, 28, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(18, 40, 28, 0.04) 1px, transparent 1px),
+    var(--paper);
+  background-size: 32px 32px;
+}
+
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-shell::before,
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-shell::after {
+  display: none;
+}
+
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card {
+  max-width: 430px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold-500);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(18, 40, 28, 0.1);
+  color: var(--ink);
+  backdrop-filter: none;
+}
+
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card::before { display: none; }
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-kicker { color: var(--gold-600); }
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card h1 { color: var(--forest-900); letter-spacing: 0; }
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-sub,
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card .login-divider { color: var(--stone); }
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card .field label { color: var(--forest-900); }
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card .field input {
+  border-color: #c9cbbf;
+  background: #fff;
+  color: var(--ink);
+  caret-color: var(--forest-700);
+}
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 1000px #fff inset;
+}
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card > .btn-outline {
+  border-color: var(--line);
+  color: var(--forest-700);
+}
+:is([data-page="student-portal"], [data-page="staff-portal"], [data-page="admin-portal"]) .login-card .demo-note {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--stone);
+}
+
+.admin-content-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.25fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.admin-content-form,
+.admin-content-library { margin: 0; }
+.admin-inline-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.admin-field-wide { grid-column: 1 / -1; }
+.admin-section-heading { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.admin-section-heading h2 { font-size: 1.2rem; }
+.admin-section-heading p { color: var(--stone); font-size: 0.86rem; }
+.admin-content-list { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.admin-content-item { padding: 1rem; border: 1px solid var(--line); border-radius: 5px; background: #fcfbf7; }
+.admin-content-item-head { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.admin-content-item h3 { margin: 0.45rem 0 0.25rem; font-size: 1rem; }
+.admin-content-item p { margin: 0; color: var(--stone); font-size: 0.88rem; }
+.admin-content-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.btn-small { min-height: 34px; padding: 0.42rem 0.7rem; font-size: 0.8rem; }
+.admin-list-empty { color: var(--stone); font-size: 0.9rem; }
+.student-timetable-document { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--line); background: #fbfaf6; }
+.student-timetable-document:empty { display: none; }
+.student-timetable-document p { margin: 0; }
+.managed-event-day { counter-increment: none; }
+
+@media (max-width: 900px) {
+  .admin-content-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .admin-inline-fields { grid-template-columns: 1fr; }
+  .admin-field-wide { grid-column: auto; }
+  .admin-content-item-head { align-items: stretch; flex-direction: column; }
+  .admin-content-actions { justify-content: flex-start; }
+  .student-timetable-document { align-items: stretch; flex-direction: column; }
+}
+
 .form-card {
   padding: clamp(1.25rem, 3vw, 2rem);
 }

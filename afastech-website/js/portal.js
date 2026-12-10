@@ -218,6 +218,26 @@
     }
     host.appendChild(doc);
   }
+
+  async function renderStudentTimetableDocument(client, documentRecord) {
+    var host = document.getElementById("student-timetable-document");
+    if (!host) return;
+    host.replaceChildren();
+    if (!documentRecord) return;
+    var signed = await client.storage.from("school-timetables").createSignedUrl(documentRecord.file_path, 300);
+    if (signed.error) throw signed.error;
+    var link = document.createElement("a");
+    link.className = "btn btn-primary";
+    link.href = signed.data.signedUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open current timetable PDF";
+    var details = document.createElement("p");
+    details.className = "student-empty-note";
+    details.textContent = documentRecord.title + " · " + documentRecord.file_name;
+    host.append(details, link);
+  }
+
   async function loadStudentDashboard(client, userId) {
     var results = await Promise.all([
       client.from("student_details").select("index_number, programme, residency, form_class, current_term, fees_status").eq("profile_id", userId).maybeSingle(),
@@ -225,7 +245,8 @@
       client.rpc("student_list_my_academic_results"),
       client.from("portal_announcements").select("title, body, published_at").or("audience.eq.all,audience.eq.student").order("published_at", { ascending: false }).limit(10),
       client.rpc("student_list_my_academic_subjects"),
-      client.rpc("student_list_my_transcript_entries")
+      client.rpc("student_list_my_transcript_entries"),
+      client.from("class_timetable_documents").select("title, file_name, file_path, published_at").order("published_at", { ascending: false }).limit(1).maybeSingle()
     ]);
     var error = results.find(function (result) { return result.error; });
     if (error) throw error.error;
@@ -293,6 +314,7 @@
       function (row) { return row.academic_year_name; }
     ]);
     await renderStudentTranscript(client, document.getElementById("student-transcripts"), results[5].data || [], record);
+    await renderStudentTimetableDocument(client, results[6].data);
     renderAnnouncements(results[3].data || []);
     if (!record) showEmptyState(document.getElementById("student-data-status"), "Your school record has not been added yet.");
     if (!results[1].data.length) showEmptyState(document.getElementById("student-timetable-status"), "No timetable entries are available.");
@@ -759,6 +781,29 @@
           });
           actions.appendChild(button);
         });
+        if (profile.role === "student") {
+          var resetButton = document.createElement("button");
+          resetButton.className = "btn btn-outline";
+          resetButton.type = "button";
+          resetButton.textContent = "Reset password";
+          resetButton.addEventListener("click", async function () {
+            if (!window.confirm("Reset the password for " + (profile.full_name || profile.email) +
+              " to the first four letters of their surname plus their birth year? Existing sessions will be signed out.")) return;
+            resetButton.disabled = true;
+            try {
+              var reset = await client.rpc("admin_reset_student_password", { target_student_id: profile.id });
+              if (reset.error) throw reset.error;
+              showAlert(document.getElementById("portal-data-alert"),
+                "Password reset. The student must sign in with their CassRefID and surname-prefix birth-year password, then change it.", "success");
+            } catch (error) {
+              showAlert(document.getElementById("portal-data-alert"),
+                "Password reset failed: " + (error && error.message ? error.message : "please try again."), "error");
+            } finally {
+              resetButton.disabled = false;
+            }
+          });
+          actions.appendChild(resetButton);
+        }
       } else {
         actions.textContent = "—";
       }
@@ -1876,7 +1921,7 @@
       }
       var confirmed = window.confirm(
         "Create " + students.length + " student account(s) in " + className + " for " + academicYear +
-        " and generate a different temporary password for each student? The credentials will be downloadable only once."
+        " with temporary passwords made from the first four surname letters plus their birth year? Students must change them at first sign-in."
       );
       if (!confirmed) return null;
 
@@ -2212,10 +2257,10 @@
       var submitButton = loginForm.querySelector("button[type='submit']");
       var identifier = loginForm.querySelector("#portalId").value.trim();
       var email = identifier.toLowerCase();
-      if (portalType === "student" && identifier.indexOf("@") === -1) {
+      if (portalType === "student") {
         var normalizedIndex = identifier.toUpperCase();
-        if (!/^[A-Z0-9]{12}$/.test(normalizedIndex)) {
-          showAlert(alertBox, "Enter a valid CassRefID or school email address.", "error");
+        if (identifier.indexOf("@") !== -1 || !/^[A-Z0-9]{12}$/.test(normalizedIndex)) {
+          showAlert(alertBox, "Enter your 12-character CassRefID.", "error");
           return;
         }
         email = "refid-" + normalizedIndex.toLowerCase() + "@" + STUDENT_LOGIN_DOMAIN;
@@ -2379,6 +2424,11 @@
       }
 
       setProfileName(profile, session.user.email);
+      if (requiredRole === "student" || requiredRole === "staff") {
+        var mustChange = await client.rpc("my_must_change_password");
+        if (mustChange.error) throw mustChange.error;
+        if (mustChange.data === true) await showForcedPasswordChange(client);
+      }
       document.querySelector("[data-dashboard-content]").hidden = false;
       initializeDashboardNavigation();
       if (requiredRole === "student") {
@@ -2394,12 +2444,6 @@
         initializePasswordChange(client, "student-password-form", "student-password-status");
       }
       else if (requiredRole === "staff") {
-        var mustChange = await client.rpc("my_must_change_password");
-        if (!mustChange.error && mustChange.data === true) {
-          document.querySelector("[data-dashboard-content]").hidden = true;
-          await showForcedPasswordChange(client);
-          document.querySelector("[data-dashboard-content]").hidden = false;
-        }
         refreshDashboardData = function () { return loadStaffDashboard(client, session.user.id); };
         await loadStaffDashboard(client, session.user.id);
         initializePasswordChange(client, "staff-password-form", "staff-password-status");
@@ -2410,6 +2454,7 @@
         await loadAdminDashboard(client);
         initializeStaffInvite(client);
         initializeStudentImport(client);
+        if (window.AfastechContent) await window.AfastechContent.initAdmin(client);
       }
     } catch (error) {
       console.error("Portal dashboard failed to load.", error);
