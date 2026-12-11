@@ -5514,6 +5514,21 @@ body[data-page="admin-dashboard"] .admin-empty p {
 .transcript-match-warn { color: #7a5200; }
 .transcript-match-error { color: #8a1c1c; }
 
+.content-media { width: 100%; overflow: hidden; border-radius: 5px; background: var(--paper-dim); }
+.content-media img,
+.content-media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.content-media video { background: #0d160f; object-fit: contain; }
+.news-card .content-media { margin-bottom: 0.35rem; }
+.step-body .content-media { max-width: 720px; margin-bottom: 1rem; }
+.admin-content-media-preview { margin-bottom: 1rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.admin-content-media-preview img,
+.admin-content-media-preview video { display: block; width: 100%; max-height: 320px; object-fit: contain; background: #111; }
+@media (max-width: 640px) {
+  .content-media { margin-inline: 0; }
+  .content-media img,
+  .content-media video { aspect-ratio: 4 / 3; }
+}
+
 /* Shared institutional navigation: direct services stay visible, grouped content opens in a menu. */
 body:not([data-page$="-dashboard"]) .site-header .main-nav { display: none; }
 body:not([data-page$="-dashboard"]) .site-header .nav-row { display: flex; padding-block: 0.9rem; }

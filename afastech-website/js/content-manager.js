@@ -43,7 +43,7 @@
     var eventsHost = document.querySelector("[data-managed-events]");
     if (!newsHost && !eventsHost) return;
     var result = await client.from("website_posts")
-      .select("id, content_type, title, summary, event_date, event_time, location, link_url, published_at")
+      .select("id, content_type, title, summary, event_date, event_time, location, link_url, media_path, media_type, media_alt, published_at")
       .eq("is_published", true).order("published_at", { ascending: false }).limit(30);
     if (result.error || !result.data || !result.data.length) return;
 
@@ -53,6 +53,7 @@
         newsHost.replaceChildren();
         news.forEach(function (item) {
           var card = textElement("article", "card news-card", "");
+          if (item.media_path && item.media_type) card.append(createPublicMedia(client, item));
           card.append(textElement("span", "tag tag-gold", "School news"));
           card.append(textElement("h4", "", item.title));
           card.append(textElement("p", "news-meta", formatDate(item.published_at ? item.published_at.slice(0, 10) : null)));
@@ -82,6 +83,7 @@
           var date = item.event_date ? new Date(item.event_date + "T00:00:00") : null;
           row.append(textElement("span", "step-num managed-event-day", date ? String(date.getDate()).padStart(2, "0") : "--"));
           var body = textElement("div", "step-body", "");
+          if (item.media_path && item.media_type) body.append(createPublicMedia(client, item));
           body.append(textElement("span", "tag tag-gold", "School event"));
           body.append(textElement("h4", "", item.title));
           body.append(textElement("p", "news-meta", [formatDate(item.event_date), item.event_time, item.location].filter(Boolean).join(" · ")));
@@ -94,6 +96,28 @@
         if (fallbackEvents) fallbackEvents.hidden = true;
       }
     }
+  }
+
+  function createPublicMedia(client, item) {
+    var wrap = document.createElement("div");
+    wrap.className = "content-media content-media-" + item.media_type;
+    var url = client.storage.from("school-content-media").getPublicUrl(item.media_path).data.publicUrl;
+    if (item.media_type === "video") {
+      var video = document.createElement("video");
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.src = url;
+      video.setAttribute("aria-label", item.media_alt || item.title);
+      wrap.appendChild(video);
+    } else {
+      var image = document.createElement("img");
+      image.src = url;
+      image.alt = item.media_alt || item.title;
+      image.loading = "lazy";
+      wrap.appendChild(image);
+    }
+    return wrap;
   }
 
   function audienceLabel(value) {
@@ -121,6 +145,10 @@
         var result = item.kind === "announcement"
           ? await client.from("portal_announcements").delete().eq("id", item.id)
           : await client.from("website_posts").delete().eq("id", item.id);
+        if (!result.error && item.media_path) {
+          var mediaRemove = await client.storage.from("school-content-media").remove([item.media_path]);
+          if (mediaRemove.error) console.error("Published media could not be removed.", mediaRemove.error);
+        }
         if (result.error) {
           remove.disabled = false;
           setStatus(byId("admin-content-status"), "Delete failed: " + result.error.message, "error");
@@ -138,7 +166,7 @@
 
   async function loadAdminContent(client) {
     var results = await Promise.all([
-      client.from("website_posts").select("id, content_type, title, summary, event_date, published_at").order("created_at", { ascending: false }),
+      client.from("website_posts").select("id, content_type, title, summary, event_date, media_path, published_at").order("created_at", { ascending: false }),
       client.from("portal_announcements").select("id, audience, title, body, published_at").order("published_at", { ascending: false })
     ]);
     if (results[0].error) throw results[0].error;
@@ -226,8 +254,40 @@
       byId("admin-content-audience").required = isAnnouncement;
       byId("admin-content-date").required = isEvent;
       byId("admin-content-link-field").hidden = isAnnouncement;
+      byId("admin-content-media-field").hidden = isAnnouncement;
+      if (isAnnouncement) {
+        byId("admin-content-media").value = "";
+        byId("admin-content-media-preview").replaceChildren();
+        byId("admin-content-media-preview").hidden = true;
+        byId("admin-content-alt-field").hidden = true;
+      }
     }
     byId("admin-content-kind").addEventListener("change", updateContentFields);
+    byId("admin-content-media").addEventListener("change", function () {
+      var file = this.files && this.files[0];
+      var preview = byId("admin-content-media-preview");
+      var altField = byId("admin-content-alt-field");
+      preview.replaceChildren();
+      preview.hidden = true;
+      altField.hidden = true;
+      if (!file) return;
+      var isImage = /^image\/(jpeg|png|webp)$/.test(file.type);
+      var isVideo = /^video\/(mp4|webm)$/.test(file.type);
+      var max = isImage ? 10 * 1024 * 1024 : 50 * 1024 * 1024;
+      if ((!isImage && !isVideo) || file.size > max) {
+        this.value = "";
+        setStatus(byId("admin-content-status"), "Choose JPEG, PNG or WebP up to 10 MB, or MP4/WebM up to 50 MB.", "error");
+        return;
+      }
+      var media = document.createElement(isImage ? "img" : "video");
+      media.src = URL.createObjectURL(file);
+      if (isImage) media.alt = "Selected media preview";
+      else { media.controls = true; media.preload = "metadata"; media.playsInline = true; }
+      media.addEventListener("loadeddata", function () { URL.revokeObjectURL(media.src); }, { once: true });
+      preview.appendChild(media);
+      preview.hidden = false;
+      altField.hidden = !isImage;
+    });
     updateContentFields();
 
     contentForm.addEventListener("submit", async function (event) {
@@ -237,6 +297,26 @@
       var kind = byId("admin-content-kind").value;
       var title = byId("admin-content-title").value.trim();
       var body = byId("admin-content-body").value.trim();
+      var mediaPath = null;
+      var mediaType = null;
+      var mediaAlt = null;
+      var mediaFile = byId("admin-content-media").files && byId("admin-content-media").files[0];
+      if (kind !== "announcement" && mediaFile) {
+        var extension = mediaFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+        var yearMonth = new Date().toISOString().slice(0, 7);
+        mediaPath = yearMonth + "/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
+        mediaType = mediaFile.type.indexOf("image/") === 0 ? "image" : "video";
+        mediaAlt = mediaType === "image" ? byId("admin-content-alt").value.trim() || title : title;
+        var upload = await client.storage.from("school-content-media").upload(mediaPath, mediaFile, {
+          contentType: mediaFile.type,
+          upsert: false
+        });
+        if (upload.error) {
+          button.disabled = false;
+          setStatus(byId("admin-content-status"), "Media upload failed: " + upload.error.message, "error");
+          return;
+        }
+      }
       var result;
       if (kind === "announcement") {
         result = await client.from("portal_announcements").insert({
@@ -248,11 +328,17 @@
           event_date: kind === "event" ? byId("admin-content-date").value || null : null,
           event_time: kind === "event" ? byId("admin-content-time").value.trim() || null : null,
           location: kind === "event" ? byId("admin-content-location").value.trim() || null : null,
-          link_url: byId("admin-content-link").value.trim() || null, is_published: true, published_at: new Date().toISOString()
+          link_url: byId("admin-content-link").value.trim() || null,
+          media_path: mediaPath,
+          media_type: mediaType,
+          media_alt: mediaAlt,
+          is_published: true,
+          published_at: new Date().toISOString()
         });
       }
       button.disabled = false;
       if (result.error) {
+        if (mediaPath) await client.storage.from("school-content-media").remove([mediaPath]);
         setStatus(byId("admin-content-status"), "Publish failed: " + result.error.message, "error");
         return;
       }

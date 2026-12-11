@@ -631,6 +631,13 @@
                 <div class="field admin-field-wide"><label for="admin-content-location">Location</label><input id="admin-content-location" type="text" maxlength="160"></div>
               </div>
               <div id="admin-content-link-field" class="field"><label for="admin-content-link">Optional link</label><input id="admin-content-link" type="url" maxlength="500" placeholder="https://"></div>
+              <div id="admin-content-media-field" class="field">
+                <label for="admin-content-media">Featured image or video (optional)</label>
+                <input id="admin-content-media" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+                <small>JPEG, PNG or WebP up to 10 MB; MP4 or WebM up to 50 MB.</small>
+              </div>
+              <div id="admin-content-media-preview" class="admin-content-media-preview" hidden></div>
+              <div id="admin-content-alt-field" class="field" hidden><label for="admin-content-alt">Image description</label><input id="admin-content-alt" type="text" maxlength="180" placeholder="Briefly describe the image"></div>
               <button class="btn btn-primary" type="submit">Publish now</button>
               <p id="admin-content-status" class="alert" role="status"></p>
             </form>
@@ -698,7 +705,7 @@
 <script src="js/student-records.js"></script>
 <script src="js/fee-statements.js?v=7"></script>
 <script src="js/first-year-admin.js"></script>
-<script src="js/content-manager.js?v=2"></script>
+<script src="js/content-manager.js?v=4"></script>
 <script src="js/portal.js?v=13"></script>
 <script src="js/transcript-import.js?v=2"></script>
 <script src="js/batch-scores.js?v=2"></script>
