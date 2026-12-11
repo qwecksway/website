@@ -95,7 +95,7 @@
   }
 
   function audienceLabel(value) {
-    return value === "student" ? "Students" : value === "staff" ? "Staff" : "Everyone";
+    return value === "student" ? "Students only" : value === "staff" ? "Teachers / staff only" : "Students and teachers";
   }
 
   function renderContentList(items, client) {
@@ -204,7 +204,7 @@
     if (academicResult.error) throw academicResult.error;
     var academicData = academicResult.data || {};
     setOptions(byId("admin-content-audience"), [
-      { value: "all", label: "Everyone" }, { value: "student", label: "Students" }, { value: "staff", label: "Staff" }
+      { value: "student", label: "Students only" }, { value: "staff", label: "Teachers / staff only" }, { value: "all", label: "Students and teachers" }
     ], "value", function (item) { return item.label; });
     setOptions(byId("admin-timetable-class"), academicData.classes || [], "id", function (item) {
       return item.name + (item.programme ? " · " + item.programme : "");

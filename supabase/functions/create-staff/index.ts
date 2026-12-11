@@ -68,16 +68,22 @@ Deno.serve(async (request) => {
     return response({ error: "A valid JSON request body is required." }, 400, requestOrigin);
   }
 
-  const fullName = typeof input.full_name === "string" ? input.full_name.trim() : "";
+  const firstName = typeof input.first_name === "string" ? input.first_name.trim() : "";
+  const otherNames = typeof input.other_name === "string" ? input.other_name.trim() : "";
+  const lastName = typeof input.surname === "string" ? input.surname.trim() : "";
+  const fullName = [firstName, otherNames, lastName].filter(Boolean).join(" ");
   const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
   const department = typeof input.department === "string" ? input.department.trim() : "";
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
-  const bytes = new Uint8Array(8);
-  crypto.getRandomValues(bytes);
-  const temporaryPassword = Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
+  const firstNameLetters = firstName.replace(/[^A-Za-z]/g, "");
+  const temporaryPassword = firstNameLetters
+    ? firstNameLetters.slice(0, 1).toUpperCase() + firstNameLetters.slice(1, 4).toLowerCase() + "@Afastech"
+    : "";
 
-  if (fullName.length < 1 || fullName.length > 120) {
-    return response({ error: "Full name must contain between 1 and 120 characters." }, 400, requestOrigin);
+  if (fullName.length < 1 || fullName.length > 120 || !firstName || !lastName) {
+    return response({ error: "Enter a surname and first name for the staff member." }, 400, requestOrigin);
+  }
+  if (!temporaryPassword) {
+    return response({ error: "The first name must contain letters for the temporary password." }, 400, requestOrigin);
   }
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return response({ error: "Enter a valid school email address." }, 400, requestOrigin);
@@ -147,6 +153,9 @@ Deno.serve(async (request) => {
         profile_id: userId,
         position: "Teacher",
         department: department || null,
+        first_name: firstName,
+        other_names: otherNames || null,
+        last_name: lastName,
       },
       { onConflict: "profile_id" },
     );

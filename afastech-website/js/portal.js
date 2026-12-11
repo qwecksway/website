@@ -926,6 +926,23 @@
           showAlert(document.getElementById("portal-data-alert"), "The staff record was saved, but the account list could not be refreshed. Reload the page.", "error");
         }
       });
+      var resetPassword = document.createElement("button");
+      resetPassword.className = "btn btn-outline";
+      resetPassword.type = "button";
+      resetPassword.textContent = "Reset password";
+      resetPassword.addEventListener("click", async function () {
+        if (!window.confirm("Reset " + (member.full_name || "this staff member") + "'s password to their first-name password and sign out their sessions?")) return;
+        resetPassword.disabled = true;
+        try {
+          var reset = await client.rpc("admin_reset_staff_password", { target_staff_id: member.id });
+          if (reset.error) throw reset.error;
+          showAlert(document.getElementById("portal-data-alert"), "Temporary password reset to " + reset.data + ". The staff member must change it at next sign-in.", "success");
+        } catch (error) {
+          showAlert(document.getElementById("portal-data-alert"), "Staff password could not be reset: " + (error.message || "unknown error"), "error");
+        } finally {
+          resetPassword.disabled = false;
+        }
+      });
       var reveal = document.createElement("button");
       reveal.className = "btn btn-outline";
       reveal.type = "button";
@@ -944,7 +961,7 @@
       nameInput.className = "admin-record-name";
       titleCell.appendChild(titleSelect);
       departmentCell.appendChild(departmentSelect);
-      actionCell.append(save, reveal);
+      actionCell.append(save, reveal, resetPassword);
       row.append(identity, titleCell, departmentCell, actionCell);
       tbody.appendChild(row);
     });
@@ -1008,9 +1025,26 @@
   }
 
   async function loadAdminAcademicData(client) {
-    var result = await client.rpc("admin_list_academic_data");
-    if (result.error) throw result.error;
-    var data = result.data || {};
+    var results = await Promise.all([
+      client.rpc("admin_list_academic_data"),
+      client.rpc("admin_list_class_years"),
+      client.rpc("admin_list_student_details")
+    ]);
+    if (results[0].error) throw results[0].error;
+    var data = results[0].data || {};
+    var classYears = {};
+    var studentYears = {};
+    (results[1].data || []).forEach(function (item) { classYears[item.class_id] = item.year_level; });
+    (results[2].data || []).forEach(function (item) {
+      var match = /^SHS\s*([1-3])$/i.exec(String(item.form_class || "").trim());
+      studentYears[item.id] = match ? Number(match[1]) : null;
+    });
+    data.classes = (data.classes || []).map(function (item) {
+      return Object.assign({}, item, { year_level: classYears[item.id] || null });
+    });
+    data.students = (data.students || []).map(function (item) {
+      return Object.assign({}, item, { year_level: studentYears[item.id] || null });
+    });
     var years = data.years || [];
     var programmes = data.programmes || [];
     var classes = data.classes || [];
@@ -1054,11 +1088,26 @@
       return item.name;
     });
     setSelectOptions(document.getElementById("admin-academic-enrol-class"), classes, "Choose a class", "id", function (item) {
-      return item.name + " — " + item.programme;
+      return item.name + " — " + item.programme + " (Year " + item.year_level + ")";
     });
     setSelectOptions(document.getElementById("admin-academic-allocation-class"), classes, "Choose a class", "id", function (item) {
-      return item.name + " — " + item.programme;
+      return item.name + " — " + item.programme + " (Year " + item.year_level + ")";
     });
+    var enrolStudent = document.getElementById("admin-academic-student");
+    var enrolClass = document.getElementById("admin-academic-enrol-class");
+    function filterEnrolmentClasses() {
+      var selectedStudent = students.find(function (item) { return item.id === enrolStudent.value; });
+      var studentYear = selectedStudent ? Number(selectedStudent.year_level) : null;
+      setSelectOptions(enrolClass, studentYear ? classes.filter(function (item) {
+        return Number(item.year_level) === studentYear;
+      }) : classes, studentYear ? "Choose a Year " + studentYear + " class" : "Choose a class", "id", function (item) {
+        return item.name + " — " + item.programme;
+      });
+    }
+    if (enrolStudent && !enrolStudent.dataset.yearFilterBound) {
+      enrolStudent.dataset.yearFilterBound = "true";
+      enrolStudent.addEventListener("change", filterEnrolmentClasses);
+    }
     setSelectOptions(document.getElementById("admin-academic-allocation-subject"), subjects, "Choose a subject", "id", function (item) {
       return (item.code ? item.name + " (" + item.code + ")" : item.name) +
         (item.department ? " — " + item.department : "");
@@ -1070,8 +1119,10 @@
       return item.name + (item.is_current ? " (current)" : "");
     });
     setSelectOptions(document.getElementById("admin-academic-student"), students, "Choose a student", "id", function (item) {
-      return item.index_number ? item.full_name + " — " + item.index_number : item.full_name || "Student";
+      var year = item.year_level ? "Year " + item.year_level + " — " : "";
+      return year + (item.index_number ? item.full_name + " — " + item.index_number : item.full_name || "Student");
     });
+    filterEnrolmentClasses();
     setSelectOptions(document.getElementById("admin-academic-allocation-teacher"), staff, "Unassigned", "id", function (item) {
       return item.full_name || "Staff member";
     });
@@ -1116,7 +1167,8 @@
     bindAdminAcademicForm(client, "admin-academic-class-form", "admin_save_academic_class", function () {
       return {
         target_name: document.getElementById("admin-academic-class-name").value,
-        target_programme_id: document.getElementById("admin-academic-class-programme").value
+        target_programme_id: document.getElementById("admin-academic-class-programme").value,
+        target_year_level: Number(document.getElementById("admin-academic-class-year").value)
       };
     });
     bindAdminAcademicForm(client, "admin-academic-subject-form", "admin_save_academic_subject", function () {
@@ -1685,7 +1737,9 @@
       try {
         var result = await client.functions.invoke("create-staff", {
           body: {
-            full_name: String(data.get("full_name") || "").trim(),
+            surname: String(data.get("surname") || "").trim(),
+            other_name: String(data.get("other_name") || "").trim(),
+            first_name: String(data.get("first_name") || "").trim(),
             email: String(data.get("email") || "").trim().toLowerCase(),
             department: String(data.get("department") || "").trim()
           }
@@ -2218,6 +2272,24 @@
     }
   }
 
+  function watchPortalAnnouncements(client, requiredRole) {
+    if (requiredRole !== "student" && requiredRole !== "staff") return;
+    client
+      .channel("portal-announcements-" + requiredRole)
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "portal_announcements"
+      }, function () {
+        if (typeof refreshDashboardData === "function") {
+          refreshDashboardData().catch(function (error) {
+            console.error("Portal announcements could not be refreshed.", error);
+          });
+        }
+      })
+      .subscribe();
+  }
+
   function renderAnnouncements(announcements) {
     var list = document.getElementById("portal-announcements");
     if (!list) return;
@@ -2467,6 +2539,7 @@
         initializeStudentImport(client);
         if (window.AfastechContent) await window.AfastechContent.initAdmin(client);
       }
+      watchPortalAnnouncements(client, requiredRole);
     } catch (error) {
       console.error("Portal dashboard failed to load.", error);
       if (error && /jwt expired/i.test(String(error.message || error))) {

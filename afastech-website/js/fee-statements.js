@@ -218,6 +218,7 @@
       '<option value="student">One student</option><option value="all">All students</option></select></div>' +
       '<div class="field" data-scope="year"><label>Year</label><select name="year">' + options(years) + "</select></div>" +
       '<div class="field" data-scope="programme" hidden><label>Programme</label><select name="programme">' + options(programmes) + "</select></div>" +
+      '<div class="field" data-programme-year hidden><label>Student year</label><select name="programmeYear" required>' + options(years) + "</select></div>" +
       '<div class="field" data-scope="student" hidden><label>Student</label><select name="student">' +
       students.map(function (st) { return '<option value="' + esc(st.student_id) + '">' + esc(st.full_name || "Unnamed") + "</option>"; }).join("") + "</select></div>" +
       '<div class="fee-actions"><button class="btn btn-primary" type="submit">Add charge</button></div>' +
@@ -230,6 +231,9 @@
 
     function scopeFields() {
       form.querySelectorAll("[data-scope]").forEach(function (el) { el.hidden = el.getAttribute("data-scope") !== form.scope.value; });
+      var programmeYear = form.querySelector("[data-programme-year]");
+      programmeYear.hidden = form.scope.value !== "programme";
+      programmeYear.querySelector("select").disabled = form.scope.value !== "programme";
     }
     form.scope.addEventListener("change", scopeFields);
     scopeFields();
@@ -239,7 +243,8 @@
       return {
         scope_type: type,
         scope_value: type === "year" ? form.year.value : type === "programme" ? form.programme.value : "",
-        target_student_id: type === "student" ? form.student.value || null : null
+        target_student_id: type === "student" ? form.student.value || null : null,
+        target_year: type === "programme" ? form.programmeYear.value : null
       };
     }
     function say(text, ok) { status.textContent = text; status.className = "alert show " + (ok ? "alert-success" : "alert-error"); }

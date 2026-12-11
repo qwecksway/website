@@ -348,9 +348,18 @@
           <p>Enter the staff member's name, school email and department. An 8-character temporary password is generated automatically and shown once here; you can view it again later in the staff table until the staff member changes it. They must set a new password at first sign-in. New staff start as Teacher; assign other job titles in the table below.</p>
           <form id="admin-staff-form">
             <div class="field">
-              <label for="admin-staff-name">Full name</label>
-              <input type="text" id="admin-staff-name" name="full_name" maxlength="120" autocomplete="name" required>
+              <label for="admin-staff-surname">Surname</label>
+              <input type="text" id="admin-staff-surname" name="surname" maxlength="60" autocomplete="family-name" required>
             </div>
+            <div class="field">
+              <label for="admin-staff-other-name">Other name</label>
+              <input type="text" id="admin-staff-other-name" name="other_name" maxlength="80" autocomplete="additional-name">
+            </div>
+            <div class="field">
+              <label for="admin-staff-first-name">First name</label>
+              <input type="text" id="admin-staff-first-name" name="first_name" maxlength="60" autocomplete="given-name" required>
+            </div>
+            <p class="hint">Temporary password: first four letters of the first name, capitalized, followed by <strong>@Afastech</strong>.</p>
             <div class="field">
               <label for="admin-staff-email">School email</label>
               <input type="email" id="admin-staff-email" name="email" maxlength="254" autocomplete="email" required>
@@ -491,6 +500,7 @@
             <form id="admin-academic-class-form" class="card">
               <h3>Class</h3>
               <div class="field"><label for="admin-academic-class-name">Class name</label><input id="admin-academic-class-name" maxlength="80" required></div>
+              <div class="field"><label for="admin-academic-class-year">Student year</label><select id="admin-academic-class-year" required><option value="">Choose year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option></select></div>
               <div class="field"><label for="admin-academic-class-programme">Programme</label><select id="admin-academic-class-programme" required></select></div>
               <button class="btn btn-primary" type="submit">Save class</button>
             </form>
@@ -686,10 +696,10 @@
 </script>
 <script src="js/supabase-config.js"></script>
 <script src="js/student-records.js"></script>
-<script src="js/fee-statements.js?v=6"></script>
+<script src="js/fee-statements.js?v=7"></script>
 <script src="js/first-year-admin.js"></script>
-<script src="js/content-manager.js?v=1"></script>
-<script src="js/portal.js?v=12"></script>
+<script src="js/content-manager.js?v=2"></script>
+<script src="js/portal.js?v=13"></script>
 <script src="js/transcript-import.js?v=2"></script>
 <script src="js/batch-scores.js?v=2"></script>
 </body>
