@@ -96,6 +96,13 @@
     var greeting = document.querySelector("[data-portal-user]");
     var fullName = profile.full_name || "";
     if (greeting) greeting.textContent = fullName || email || "User";
+    var nameParts = fullName.trim() ? fullName.trim().split(/\s+/) : [];
+    var personalFirst = document.querySelector("[data-sp-first]");
+    var personalOther = document.querySelector("[data-sp-other]");
+    var personalLast = document.querySelector("[data-sp-last]");
+    if (personalFirst) personalFirst.textContent = nameParts[0] || "Not set";
+    if (personalOther) personalOther.textContent = nameParts.length > 2 ? nameParts.slice(1, -1).join(" ") : "Not set";
+    if (personalLast) personalLast.textContent = nameParts.length > 1 ? nameParts[nameParts.length - 1] : "Not set";
     var avatar = document.querySelector("[data-portal-avatar]");
     if (avatar) avatar.textContent = (fullName || email || "U").trim().charAt(0).toUpperCase();
     var firstName = document.querySelector("[data-student-first-name]");
@@ -266,10 +273,6 @@
     document.querySelector("[data-student-index]").textContent = "Not set";
     document.querySelector("[data-student-form-class]").textContent = "Not set";
     document.querySelector("[data-student-fees]").textContent = "Not set";
-    document.querySelector("[data-student-personal-index]").textContent = "Not set";
-    document.querySelector("[data-student-personal-class]").textContent = "Not set";
-    document.querySelector("[data-student-personal-programme]").textContent = "Not set";
-    document.querySelector("[data-student-personal-residency]").textContent = "Not set";
     if (record) {
       document.querySelector("[data-student-programme]").textContent = record.programme || "Not set";
       document.querySelector("[data-student-residency]").textContent = record.residency || "Not set";

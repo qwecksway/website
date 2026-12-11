@@ -651,14 +651,18 @@
 
   function renderStudent(record, preserveForm) {
     var fullName = displayName(record);
+    var nameParts = String(record.full_name || fullName || "").trim().split(/\s+/).filter(Boolean);
+    var firstName = record.first_name || nameParts[0] || "";
+    var lastName = record.last_name || (nameParts.length > 1 ? nameParts[nameParts.length - 1] : "");
+    var otherNames = record.other_names || (nameParts.length > 2 ? nameParts.slice(1, -1).join(" ") : "");
     setText("[data-student-full-name]", fullName);
     setText("[data-portal-user]", fullName);
     var avatar = document.querySelector("[data-portal-avatar]");
     if (avatar) avatar.textContent = fullName.trim().charAt(0).toUpperCase() || "S";
-    setText("[data-student-first-name]", record.first_name || String(fullName).split(/\s+/)[0]);
-    setText("[data-sp-first]", record.first_name);
-    setText("[data-sp-other]", record.other_names);
-    setText("[data-sp-last]", record.last_name);
+    setText("[data-student-first-name]", firstName);
+    setText("[data-sp-first]", firstName);
+    setText("[data-sp-other]", otherNames);
+    setText("[data-sp-last]", lastName);
     setText("[data-sp-dob]", record.date_of_birth ? formatDate(record.date_of_birth) : "");
     setText("[data-student-personal-index]", record.index_number);
     setText("[data-student-personal-class]", yearLabel(record.form_class));
