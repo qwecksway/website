@@ -74,6 +74,8 @@
       var events = result.data.filter(function (item) { return item.content_type === "event"; });
       events.sort(function (a, b) { return String(a.event_date || "9999").localeCompare(String(b.event_date || "9999")); });
       if (events.length) {
+        var homeEventsSection = eventsHost.closest("[data-home-managed-events]");
+        if (homeEventsSection) homeEventsSection.hidden = false;
         eventsHost.replaceChildren();
         events.forEach(function (item) {
           var row = textElement("li", "step-item", "");
@@ -256,7 +258,17 @@
       }
       contentForm.reset();
       updateContentFields();
-      setStatus(byId("admin-content-status"), "Published successfully.", "success");
+      var destination = kind === "announcement" ? "the selected dashboard(s)" : (kind === "event" ? "the Events page" : "the News & Media page");
+      var status = byId("admin-content-status");
+      setStatus(status, "Published successfully to " + destination + ".", "success");
+      if (kind !== "announcement") {
+        var view = document.createElement("a");
+        view.href = kind === "event" ? "events.html" : "news.html";
+        view.textContent = " View " + (kind === "event" ? "Events" : "News") + " page";
+        view.target = "_blank";
+        view.rel = "noopener";
+        status.appendChild(view);
+      }
       await loadAdminContent(client);
     });
 

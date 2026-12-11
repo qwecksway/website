@@ -186,6 +186,16 @@
     </div>
   </section>
 
+  <section class="section-alt home-events" data-home-managed-events hidden>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Calendar</span><h2>Upcoming events</h2></div>
+        <a class="btn btn-outline" href="events.html">All events</a>
+      </div>
+      <ol class="step-list" data-managed-events aria-live="polite"></ol>
+    </div>
+  </section>
+
   <section class="home-news">
     <div class="container">
       <div class="section-head">
@@ -195,7 +205,7 @@
         </div>
         <a class="btn btn-outline" href="news.html">All news</a>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3" data-static-news>
         <article class="card news-card">
           <span class="tag tag-gold">Admissions</span>
           <h4>Admissions now open</h4>
@@ -218,6 +228,7 @@
           <a href="news.html">Read more →</a>
         </article>
       </div>
+      <div class="grid grid-3" data-managed-news hidden aria-live="polite"></div>
     </div>
   </section>
 
@@ -268,5 +279,8 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/content-manager.js?v=3"></script>
 </body>
 </html>
