@@ -11,11 +11,8 @@
     });
   }
 
-  // Dropdown menu functionality - ONLY on mobile (max-width: 1080px)
+  // Dropdown menu functionality
   function initializeDropdowns() {
-    // Only attach click handlers on mobile
-    if (window.innerWidth > 1080) return;
-
     // PREVENT DUPLICATE LISTENERS - use document.documentElement as persistent marker
     if (document.documentElement.hasAttribute("data-dropdown-listeners")) return;
     document.documentElement.setAttribute("data-dropdown-listeners", "true");

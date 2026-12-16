@@ -323,7 +323,8 @@ textarea:focus-visible {
 }
 
 /* Show menu on hover of dropdown or the bridge/menu */
-.nav-dropdown:hover .nav-menu {
+.nav-dropdown:hover .nav-menu,
+.nav-dropdown:focus-within .nav-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
