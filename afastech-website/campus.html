@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus & Facilities — AFASTECH</title>
+<meta name="description" content="Explore AFASTECH's campus, facilities, and student life at the foot of Mount Afadja.">
+<link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.campus-hero-stat { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1.5rem; margin:2rem 0; }
+.stat-box { background:var(--paper-100); padding:1.5rem; text-align:center; border-radius:3px; }
+.stat-box .number { font-size:2.4rem; font-weight:700; color:var(--gold-600); }
+.stat-box .label { font-size:0.9rem; color:var(--forest-600); margin-top:0.5rem; }
+.facility-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:2rem; margin:2rem 0; }
+.facility-card { background:white; border:1px solid var(--forest-200); border-radius:3px; overflow:hidden; transition:all 0.3s; }
+.facility-card:hover { border-color:var(--gold-600); box-shadow:0 4px 12px rgba(60,115,80,0.1); transform:translateY(-2px); }
+.facility-icon { width:100%; height:120px; background:linear-gradient(135deg, var(--forest-500), var(--gold-600)); display:flex; align-items:center; justify-content:center; color:white; font-size:2.4rem; }
+.facility-info { padding:1.5rem; }
+.facility-name { font-size:1.1rem; font-weight:600; color:var(--forest-800); margin-bottom:0.5rem; }
+.facility-desc { font-size:0.95rem; color:var(--forest-600); line-height:1.5; }
+.amenities-list { list-style:none; padding:0; margin:1rem 0; }
+.amenities-list li { padding:0.4rem 0; color:var(--forest-600); font-size:0.9rem; }
+.amenities-list li:before { content:"✓ "; color:var(--gold-600); font-weight:bold; margin-right:0.5rem; }
+@media (max-width:1080px) { .facility-grid { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1.5rem; } .campus-hero-stat { gap:1rem; } }
+@media (max-width:640px) { .facility-grid { grid-template-columns:1fr; } .campus-hero-stat { grid-template-columns:repeat(2, 1fr); gap:1rem; } .stat-box { padding:1rem; } .stat-box .number { font-size:2rem; } }
+</style>
+</head>
+<body data-page="campus">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="announce-bar">
+    <div class="announce-track">
+      <span class="announce-copy">🎓 Admissions Open — <a href="admissions.html">Apply Now</a></span>
+      <span class="announce-copy" aria-hidden="true">🎓 Admissions Open — <a href="admissions.html" tabindex="-1">Apply Now</a></span>
+    </div>
+  </div>
+  <div class="container nav-row">
+    <a class="brand" href="index.html">
+      <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+      <span class="brand-text"><span class="brand-name">AFASTECH</span><span class="brand-sub">Afadjato Senior High Technical School</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-trigger" aria-label="Toggle About menu" aria-expanded="false" aria-controls="nav-about">
+        <span>About</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-about">
+        <div class="nav-menu">
+          <a href="about.html">History of the School</a>
+          <a href="about.html">Vision and Mission</a>
+          <a href="about.html">Core Values</a>
+          <a href="about.html">School Crest and Motto</a>
+          <a href="about.html">Headmistress's Message</a>
+          <a href="governance.html">School Leadership</a>
+          <a href="governance.html">Board of Governors</a>
+          <a href="governance.html">School Administration</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="about.html">School Profile</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Academics menu" aria-expanded="false" aria-controls="nav-academics">
+        <span>Academics</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-academics">
+        <div class="nav-menu">
+          <a href="academics-overview.html">Academic Overview</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="departments.html">Departments</a>
+          <a href="academics-overview.html">Teaching and Learning</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+          <a href="academics-overview.html">Academic Regulations</a>
+          <a href="academics-overview.html">Examination and Assessment</a>
+          <a href="academics-overview.html">Student Academic Support</a>
+          <a href="academics-overview.html">Learning Resources</a>
+          <a href="academics-overview.html">Digital Learning</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Admissions menu" aria-expanded="false" aria-controls="nav-admissions">
+        <span>Admissions</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-admissions">
+        <div class="nav-menu">
+          <a href="admissions.html">Admission Overview</a>
+          <a href="admission-requirements.html">Admission Requirements</a>
+          <a href="admission-process.html">Application Process</a>
+          <a href="admissions.html">Online Application</a>
+          <a href="admissions.html">CSSPS Placement</a>
+          <a href="admissions.html">Prospectus</a>
+          <a href="admission-fees.html">School Fees and Approved Charges</a>
+          <a href="admissions.html">Frequently Asked Questions</a>
+          <a href="admissions.html">Admission Announcements</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Campus Life menu" aria-expanded="false" aria-controls="nav-campus">
+        <span>Campus Life</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-campus">
+        <div class="nav-menu">
+          <a href="campus.html">Campus Overview</a>
+          <a href="campus.html#boarding">Boarding Facilities</a>
+          <a href="campus.html#classrooms">Classrooms</a>
+          <a href="campus.html#ict">ICT Laboratory</a>
+          <a href="campus.html#technical">Technical Workshops</a>
+          <a href="campus.html#library">Library</a>
+          <a href="campus.html#sports">Sports and Recreation</a>
+          <a href="campus.html#clubs">Clubs and Societies</a>
+          <a href="campus.html#welfare">Student Welfare</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Governance menu" aria-expanded="false" aria-controls="nav-governance">
+        <span>Governance & Admin</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-governance">
+        <div class="nav-menu">
+          <a href="governance.html">School Board</a>
+          <a href="governance.html">Management</a>
+          <a href="governance.html">Headmistress</a>
+          <a href="governance.html">Assistant Headmaster</a>
+          <a href="governance.html">Heads of Department</a>
+          <a href="governance.html">Administrative Offices</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="governance.html">School Policies</a>
+          <a href="governance.html">Official Documents</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle News & Media menu" aria-expanded="false" aria-controls="nav-news">
+        <span>News & Media</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-news">
+        <div class="nav-menu">
+          <a href="news.html">Latest News</a>
+          <a href="news.html">School Announcements</a>
+          <a href="events.html">Events Calendar</a>
+          <a href="news.html">Press Releases</a>
+          <a href="news.html">Photo Gallery</a>
+          <a href="news.html">Video Gallery</a>
+          <a href="news.html">Achievements</a>
+          <a href="news.html">School Publications</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Digital Services menu" aria-expanded="false" aria-controls="nav-services">
+        <span>Digital Services</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-services">
+        <div class="nav-menu">
+          <a href="services-directory.html">Services Directory</a>
+          <a href="portal-student.html">Student Portal</a>
+          <a href="portal-staff.html">Staff Portal</a>
+          <a href="admissions.html">Online Admissions</a>
+          <a href="#" onclick="alert('Contact the school for academic results');return false;">Academic Results</a>
+          <a href="portal-student.html">Student Registration</a>
+          <a href="portal-staff.html">Staff Services</a>
+          <a href="#" onclick="alert('E-Learning platform - Coming soon');return false;">E-Learning</a>
+          <a href="news.html">School Announcements</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-header" href="portal-student.html">Student Portal</a>
+      <a class="btn btn-outline btn-header" href="portal-staff.html">Staff Portal</a>
+      <a class="btn btn-primary btn-header" href="admissions.html">Apply Now</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <img class="hero-contours" src="assets/contours.svg" alt="" style="opacity:0.3;">
+    <div class="container" style="position:relative; z-index:2;">
+      <span class="breadcrumb"><a href="index.html">Home</a> / Campus Life</span>
+      <h1>Campus & Facilities</h1>
+      <p>At the foot of Mount Afadja, West Africa's highest peak.</p>
+    </div>
+    <div class="page-hero-image-placeholder" role="img" aria-label="Image placeholder for AFASTECH campus">
+      <span>Campus image placeholder</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">The Campus</span><h2>Overview</h2></div>
+        <p>AFASTECH occupies 10.33 acres of land in Gbledi Gbogame, just 300 metres from Mount Afadja — the highest peak in Ghana and West Africa. The unique geographic setting shapes student life, learning, and community at the school.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 style="margin-bottom:1rem;">Location & Geography</h3>
+          <p>Nestled in the Volta Region near Hohoe, AFASTECH's location offers students a distinctive learning environment. The proximity to Mount Afadja is not merely geographic—it shapes the school's identity, the Agricultural Science curriculum, and student wellness. The evergreen forests surrounding the campus provide natural laboratories for environmental studies and outdoor learning.</p>
+          <ul class="amenities-list">
+            <li>10.33 acres of developed campus</li>
+            <li>300 metres from Mount Afadja summit</li>
+            <li>Gbledi Gbogame, Hohoe, Volta Region</li>
+            <li>Easily accessible by road from Accra (3-4 hours)</li>
+            <li>Abundant natural resources for learning</li>
+          </ul>
+        </div>
+        <div>
+          <div class="card" style="padding:2rem; background:linear-gradient(135deg, var(--forest-600), var(--forest-500)); color:white; text-align:center;">
+            <h4 style="font-size:1.6rem; margin-bottom:0.5rem;">Sustainable Campus</h4>
+            <p style="margin-bottom:1.5rem; font-size:0.95rem;">AFASTECH's mountain setting integrates environmental responsibility into daily school operations.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; font-size:0.9rem;">
+              <div>
+                <div style="font-size:1.8rem; font-weight:700; margin-bottom:0.3rem;">300m</div>
+                <div>From Mount Afadja</div>
+              </div>
+              <div>
+                <div style="font-size:1.8rem; font-weight:700; margin-bottom:0.3rem;">1987</div>
+                <div>Year Founded</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Student Life</span><h2>Campus facilities</h2></div>
+        <p>Well-maintained facilities supporting academic excellence and student wellbeing.</p>
+      </div>
+
+      <div class="facility-grid">
+        <div class="facility-card" id="boarding">
+          <div class="facility-icon">🏘️</div>
+          <div class="facility-info">
+            <div class="facility-name">Boarding Facilities</div>
+            <div class="facility-desc">Safe, comfortable residential facilities for boarding students. AFASTECH attained boarding status in 2017 as a Free SHS school. Dormitories accommodate approximately 300 students with modern amenities.</div>
+            <ul class="amenities-list">
+              <li>Modern dormitory blocks</li>
+              <li>Supervised by house staff</li>
+              <li>24-hour security</li>
+              <li>Regulated study hours</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="facility-card" id="classrooms">
+          <div class="facility-icon">🏫</div>
+          <div class="facility-info">
+            <div class="facility-name">Classrooms</div>
+            <div class="facility-desc">Well-equipped classrooms supporting diverse teaching and learning methods. Modern furniture, adequate lighting, and ventilation create conducive learning environments for all five academic programmes.</div>
+            <ul class="amenities-list">
+              <li>Spacious, well-lit classrooms</li>
+              <li>Modern furniture</li>
+              <li>Display boards</li>
+              <li>Organized by form level</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="facility-card" id="ict">
+          <div class="facility-icon">💻</div>
+          <div class="facility-info">
+            <div class="facility-name">ICT Laboratory</div>
+            <div class="facility-desc">Modern computing facilities supporting digital literacy and technology-enhanced learning. The ICT laboratory provides students with hands-on experience in information and communications technology.</div>
+            <ul class="amenities-list">
+              <li>Modern computers</li>
+              <li>High-speed internet</li>
+              <li>Latest software</li>
+              <li>Trained IT support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="facility-card" id="technical">
+          <div class="facility-icon">🔧</div>
+          <div class="facility-info">
+            <div class="facility-name">Technical Workshops</div>
+            <div class="facility-desc">Purpose-built workshops for Technical Skills and Applied Technology programmes. Students work with professional equipment under supervision, developing practical competencies in building construction, technical drawing, and applied trades.</div>
+            <ul class="amenities-list">
+              <li>Professional equipment</li>
+              <li>Building construction tools</li>
+              <li>Technical drawing stations</li>
+              <li>Safety compliance</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="facility-card" id="library">
+          <div class="facility-icon">📚</div>
+          <div class="facility-info">
+            <div class="facility-name">Library & Learning Centre</div>
+            <div class="facility-desc">Comprehensive learning resource centre with books, journals, digital resources, and quiet study spaces. The library supports independent learning, research projects, and academic excellence across all programmes.</div>
+            <ul class="amenities-list">
+              <li>Extensive book collection</li>
+              <li>Digital learning resources</li>
+              <li>Quiet study spaces</li>
+              <li>Research facilities</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="facility-card" id="sports">
+          <div class="facility-icon">⚽</div>
+          <div class="facility-info">
+            <div class="facility-name">Sports & Recreation</div>
+            <div class="facility-desc">Diverse sports facilities supporting student athletics, team sports, and recreational activities. Football, volleyball, table tennis, and other sports are integral to school life and student wellness.</div>
+            <ul class="amenities-list">
+              <li>Football pitch</li>
+              <li>Volleyball court</li>
+              <li>Table tennis facilities</li>
+              <li>Recreational spaces</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Student Life</span><h2>Co-curricular activities</h2></div>
+        <p>Beyond academics, students develop leadership, creativity, and community spirit through clubs and societies.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card" id="clubs">
+          <h4 style="color:var(--gold-600); margin-bottom:1rem;">Clubs & Societies</h4>
+          <p style="font-size:0.95rem; margin-bottom:1rem; color:var(--forest-700);">AFASTECH students participate in various clubs that develop interests, talents, and leadership:</p>
+          <ul class="amenities-list">
+            <li>Science Club</li>
+            <li>Debating Society</li>
+            <li>Drama Club</li>
+            <li>Environmental Club</li>
+            <li>Entrepreneurship Club</li>
+            <li>Sports teams (football, volleyball)</li>
+          </ul>
+        </div>
+        <div class="card" id="welfare">
+          <h4 style="color:var(--gold-600); margin-bottom:1rem;">Student Welfare</h4>
+          <p style="font-size:0.95rem; margin-bottom:1rem; color:var(--forest-700);">Comprehensive support services ensure student health, safety, and wellbeing:</p>
+          <ul class="amenities-list">
+            <li>School health centre</li>
+            <li>Counseling services</li>
+            <li>Disciplinary support</li>
+            <li>Boarding house supervision</li>
+            <li>24-hour security</li>
+            <li>Emergency medical access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Campus Community</span><h2>Life at AFASTECH</h2></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h4 style="margin-bottom:1rem;">Academic Culture</h4>
+          <p>AFASTECH cultivates discipline, integrity, and academic excellence. The unique location near Mount Afadja creates a learning environment where students see knowledge not as abstract but as practical—applied to agriculture, to business, to building, to life.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:1rem;">Community Spirit</h4>
+          <p>With approximately 300 students and 52 staff members, AFASTECH maintains a close-knit community. All share the school motto: Knowledge, Integrity, Patriotism. This scale allows for personalized attention, meaningful relationships, and genuine community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container" style="text-align:center;">
+      <h2>Visit AFASTECH</h2>
+      <p style="max-width:50ch; margin:0 auto 1.6rem; color:var(--forest-100);">Experience the campus and meet our community. Schedule a visit or start your application.</p>
+      <div class="hero-ctas" style="justify-content:center;">
+        <a class="btn btn-gold" href="admissions.html">Apply Now</a>
+        <a class="btn btn-outline-light" href="contact.html">Schedule a Visit</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+          <span>AFASTECH</span>
+        </div>
+        <p style="color:var(--forest-100); max-width:32ch;">Knowledge, Integrity, Patriotism. Gbledi Gbogame, Hohoe Municipal, Volta Region, Ghana. Est. 1987.</p>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tel:0248962693" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Call AFASTECH">📞</a>
+          <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Email AFASTECH">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Campus</h5>
+        <ul>
+          <li><a href="campus.html">Campus Overview</a></li>
+          <li><a href="campus.html">Facilities</a></li>
+          <li><a href="campus.html">Clubs & Societies</a></li>
+          <li><a href="campus.html">Student Life</a></li>
+          <li><a href="contact.html">Visit Campus</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Academics</h5>
+        <ul>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="academics-overview.html">Academic Calendar</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Get in Touch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Portals</h5>
+        <ul>
+          <li><a href="portal-student.html">Student Portal</a></li>
+          <li><a href="portal-staff.html">Staff Portal</a></li>
+          <li><a href="first-year-registration.html">First-Year Registration</a></li>
+          <li><a href="admissions.html">Apply Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li style="margin-bottom:0.5rem;">
+            <strong style="color:var(--forest-100); display:block; font-size:0.85rem;">Phone</strong>
+            <a href="tel:0248962693" style="color:var(--forest-100);">0248962693</a>
+          </li>
+          <li style="margin-bottom:0.5rem;">
+            <strong style="color:var(--forest-100); display:block; font-size:0.85rem;">Email</strong>
+            <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--forest-100);">afadjatoseniorhightech@gmail.com</a>
+          </li>
+          <li>
+            <strong style="color:var(--forest-100); display:block; font-size:0.85rem;">Location</strong>
+            <span style="color:var(--forest-100);">Gbledi Gbogame<br>Hohoe, Volta Region</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <span>© <span data-year></span> Afadjato Senior High Technical School. All rights reserved.</span>
+        <div style="display:flex; gap:1.2rem; font-size:0.85rem;">
+          <a href="campus.html" style="color:var(--forest-100);">Campus</a>
+          <a href="contact.html" style="color:var(--forest-100);">Contact</a>
+          <a href="#" style="color:var(--forest-100);">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
