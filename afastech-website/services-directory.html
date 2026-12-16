@@ -1,225 +1,51 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Afadjato Senior High Technical School">
+<meta name="keywords" content="AFASTECH services, digital services, student portal, staff portal, services directory">
 <title>Digital Services — AFASTECH</title>
-<meta name="description" content="AFASTECH Web Services Directory - Quick access to student portals, admissions, academic resources and institutional services.">
+<meta name="description" content="AFASTECH Web Services Directory - searchable access to student portals, admissions, academic resources, and institutional services.">
+
+<!-- Open Graph Tags -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digital Services — AFASTECH">
+<meta property="og:description" content="AFASTECH Web Services Directory - searchable access to student portals, admissions, academic resources, and institutional services.">
+<meta property="og:url" content="https://afastech.edu.gh/services-directory.html">
+<meta property="og:image" content="https://afastech.edu.gh/assets/afastech-crest.jpg">
+<meta property="og:site_name" content="AFASTECH">
+
+<!-- Twitter Card Tags -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Digital Services — AFASTECH">
+<meta name="twitter:description" content="AFASTECH Web Services Directory - searchable access to student portals, admissions, academic resources, and institutional services.">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://afastech.edu.gh/services-directory.html">
+
+<!-- Favicon -->
 <link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/afastech-crest.jpg">
+
+<!-- Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- Stylesheets -->
 <link rel="stylesheet" href="css/style.css">
-<style>
-.services-search {
-  margin-bottom: 2.5rem;
-  position: relative;
+
+<!-- JSON-LD Breadcrumb -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://afastech.edu.gh/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://afastech.edu.gh/services-directory.html"}]
 }
-
-.search-box {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.search-input {
-  flex: 1;
-  padding: 0.9rem 1.2rem;
-  border: 1.5px solid var(--forest-700);
-  border-radius: 3px;
-  font-size: 1rem;
-  font-family: inherit;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--gold-500);
-  box-shadow: 0 0 0 3px rgba(179, 132, 31, 0.1);
-}
-
-.search-btn {
-  padding: 0.9rem 1.8rem;
-  background: var(--forest-700);
-  color: white;
-  border: none;
-  border-radius: 3px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.search-btn:hover {
-  background: var(--forest-600);
-}
-
-.services-filter {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2.5rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 0.6rem 1.2rem;
-  border: 1.5px solid var(--forest-700);
-  background: white;
-  color: var(--forest-700);
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.filter-btn:hover {
-  border-color: var(--gold-500);
-  color: var(--gold-500);
-}
-
-.filter-btn.active {
-  background: var(--forest-700);
-  color: white;
-  border-color: var(--forest-700);
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-@media (max-width: 1080px) {
-  .services-grid {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .search-box {
-    flex-direction: column;
-  }
-
-  .search-btn {
-    width: 100%;
-  }
-}
-
-.service-card {
-  background: white;
-  border: 1px solid var(--paper-200);
-  border-radius: 3px;
-  padding: 2rem;
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-
-.service-card:hover {
-  border-color: var(--gold-500);
-  box-shadow: 0 12px 24px rgba(179, 132, 31, 0.1);
-  transform: translateY(-4px);
-}
-
-.service-icon {
-  font-size: 2.75rem;
-  margin-bottom: 1rem;
-  display: block;
-}
-
-.service-card h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--forest-700);
-  margin-bottom: 0.75rem;
-}
-
-.service-category {
-  display: inline-block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gold-500);
-  margin-bottom: 0.75rem;
-  font-weight: 600;
-}
-
-.service-card p {
-  color: var(--forest-600);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  flex-grow: 1;
-  font-size: 0.95rem;
-}
-
-.service-link {
-  display: inline-block;
-  padding: 0.65rem 1.2rem;
-  background: var(--forest-700);
-  color: white;
-  text-decoration: none;
-  border-radius: 3px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.2s;
-  text-align: center;
-}
-
-.service-link:hover {
-  background: var(--gold-500);
-}
-
-.empty-state {
-  text-align: center;
-  padding: 3rem 1rem;
-  grid-column: 1 / -1;
-  color: var(--forest-700);
-}
-
-.empty-state h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.featured-services {
-  background: linear-gradient(135deg, var(--forest-700) 0%, var(--forest-600) 100%);
-  color: white;
-  padding: 2.5rem 2rem;
-  margin-bottom: 3rem;
-  border-radius: 3px;
-}
-
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-}
-
-.featured-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.featured-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.featured-item a {
-  color: var(--gold-500);
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.featured-item a:hover {
-  color: white;
-}
-</style>
+</script>
 </head>
 <body data-page="services">
 <a class="skip-link" href="#main">Skip to main content</a>

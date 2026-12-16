@@ -1,180 +1,51 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Achievements — AFASTECH</title>
-<meta name="description" content="Student achievements, awards and recognitions at Afadjato Senior High Technical School.">
+<meta name="author" content="Afadjato Senior High Technical School">
+<meta name="keywords" content="AFASTECH achievements, student achievements, school awards, recognition, excellence">
+<title>Student Achievements — AFASTECH</title>
+<meta name="description" content="Celebrate AFASTECH student achievements, awards, and recognition in academics, sports, and extracurricular activities.">
+
+<!-- Open Graph Tags -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Student Achievements — AFASTECH">
+<meta property="og:description" content="Celebrate AFASTECH student achievements, awards, and recognition in academics, sports, and extracurricular activities.">
+<meta property="og:url" content="https://afastech.edu.gh/achievements.html">
+<meta property="og:image" content="https://afastech.edu.gh/assets/afastech-crest.jpg">
+<meta property="og:site_name" content="AFASTECH">
+
+<!-- Twitter Card Tags -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Student Achievements — AFASTECH">
+<meta name="twitter:description" content="Celebrate AFASTECH student achievements, awards, and recognition in academics, sports, and extracurricular activities.">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://afastech.edu.gh/achievements.html">
+
+<!-- Favicon -->
 <link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/afastech-crest.jpg">
+
+<!-- Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- Stylesheets -->
 <link rel="stylesheet" href="css/style.css">
-<style>
-.achievements-filter {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2.5rem;
-  flex-wrap: wrap;
+
+<!-- JSON-LD Breadcrumb -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://afastech.edu.gh/"}, {"@type": "ListItem", "position": 2, "name": "Achievements", "item": "https://afastech.edu.gh/achievements.html"}]
 }
-
-.filter-tab {
-  padding: 0.6rem 1.2rem;
-  border: 1.5px solid var(--forest-700);
-  background: white;
-  color: var(--forest-700);
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: all 0.2s;
-}
-
-.filter-tab:hover {
-  border-color: var(--gold-500);
-  color: var(--gold-500);
-}
-
-.filter-tab.active {
-  background: var(--forest-700);
-  color: white;
-  border-color: var(--forest-700);
-}
-
-.achievements-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-@media (max-width: 1080px) {
-  .achievements-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .achievements-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .achievements-filter {
-    gap: 0.5rem;
-  }
-
-  .filter-tab {
-    font-size: 0.85rem;
-    padding: 0.5rem 1rem;
-  }
-}
-
-.achievement-card {
-  background: white;
-  border: 1px solid var(--paper-200);
-  border-radius: 3px;
-  padding: 1.75rem;
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-
-.achievement-card:hover {
-  border-color: var(--gold-500);
-  box-shadow: 0 8px 16px rgba(179, 132, 31, 0.1);
-  transform: translateY(-2px);
-}
-
-.achievement-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  display: block;
-}
-
-.achievement-card h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--forest-700);
-  margin-bottom: 0.5rem;
-}
-
-.achievement-year {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--gold-500);
-  letter-spacing: 0.05em;
-  margin-bottom: 0.75rem;
-}
-
-.achievement-card p {
-  color: var(--forest-600);
-  line-height: 1.6;
-  flex-grow: 1;
-}
-
-.achievement-details {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--paper-200);
-  font-size: 0.9rem;
-  color: var(--forest-600);
-}
-
-.achievement-details strong {
-  color: var(--forest-700);
-}
-
-.achievement-category {
-  display: inline-block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.25rem 0.6rem;
-  background: var(--paper-100);
-  color: var(--forest-700);
-  border-radius: 2px;
-  margin-top: 1rem;
-}
-
-.stats-section {
-  background: linear-gradient(135deg, var(--forest-700) 0%, var(--forest-600) 100%);
-  color: white;
-  padding: 2.5rem 1.5rem;
-  margin-bottom: 3rem;
-  border-radius: 3px;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-}
-
-.stat-item h3 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--gold-500);
-  margin-bottom: 0.5rem;
-}
-
-.stat-item p {
-  font-size: 0.95rem;
-  opacity: 0.95;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 3rem 1rem;
-  color: var(--forest-700);
-}
-
-.empty-state h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-</style>
+</script>
 </head>
 <body data-page="achievements">
 <a class="skip-link" href="#main">Skip to main content</a>

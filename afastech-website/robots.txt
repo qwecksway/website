@@ -1,0 +1,23 @@
+# Robots.txt for AFASTECH Website
+# Afadjato Senior High Technical School
+# www.afastech.edu.gh
+
+User-agent: *
+Allow: /
+Disallow: /portal-admin.html
+Disallow: /portal-admin-dashboard.html
+Disallow: /assets/private/
+Allow: /assets/
+
+# Sitemap location
+Sitemap: https://afastech.edu.gh/sitemap.xml
+
+# Google Search Console verification
+# User-agent: googlebot
+# Allow: /
+
+# Crawl delay (optional)
+# Crawl-delay: 1
+
+# Request rate limiting
+# Request-rate: 30/1m (30 requests per minute)

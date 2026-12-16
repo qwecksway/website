@@ -1,202 +1,51 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Afadjato Senior High Technical School">
+<meta name="keywords" content="AFASTECH publications, school yearbook, school documents, prospectus">
 <title>Publications — AFASTECH</title>
-<meta name="description" content="School publications, yearbooks and official documents from Afadjato Senior High Technical School.">
+<meta name="description" content="AFASTECH school publications including yearbooks, prospectus, and official documents.">
+
+<!-- Open Graph Tags -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Publications — AFASTECH">
+<meta property="og:description" content="AFASTECH school publications including yearbooks, prospectus, and official documents.">
+<meta property="og:url" content="https://afastech.edu.gh/publications.html">
+<meta property="og:image" content="https://afastech.edu.gh/assets/afastech-crest.jpg">
+<meta property="og:site_name" content="AFASTECH">
+
+<!-- Twitter Card Tags -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Publications — AFASTECH">
+<meta name="twitter:description" content="AFASTECH school publications including yearbooks, prospectus, and official documents.">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://afastech.edu.gh/publications.html">
+
+<!-- Favicon -->
 <link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/afastech-crest.jpg">
+
+<!-- Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- Stylesheets -->
 <link rel="stylesheet" href="css/style.css">
-<style>
-.publications-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2.5rem;
-  margin-bottom: 3rem;
-}
 
-@media (max-width: 1080px) {
-  .publications-grid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  }
+<!-- JSON-LD Breadcrumb -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://afastech.edu.gh/"}, {"@type": "ListItem", "position": 2, "name": "Publications", "item": "https://afastech.edu.gh/publications.html"}]
 }
-
-@media (max-width: 640px) {
-  .publications-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.publication-card {
-  background: white;
-  border: 1px solid var(--paper-200);
-  border-radius: 3px;
-  overflow: hidden;
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-
-.publication-card:hover {
-  border-color: var(--gold-500);
-  box-shadow: 0 12px 24px rgba(179, 132, 31, 0.12);
-  transform: translateY(-4px);
-}
-
-.publication-cover {
-  width: 100%;
-  aspect-ratio: 3/4;
-  background: linear-gradient(135deg, var(--forest-700) 0%, var(--forest-600) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 3rem;
-  flex-shrink: 0;
-}
-
-.publication-body {
-  padding: 1.75rem;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.publication-year {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--gold-500);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
-}
-
-.publication-card h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--forest-700);
-  margin-bottom: 0.75rem;
-}
-
-.publication-card p {
-  color: var(--forest-600);
-  line-height: 1.6;
-  font-size: 0.95rem;
-  margin-bottom: 1.25rem;
-  flex-grow: 1;
-}
-
-.publication-meta {
-  font-size: 0.85rem;
-  color: var(--forest-600);
-  margin-bottom: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--paper-200);
-}
-
-.publication-meta strong {
-  color: var(--forest-700);
-}
-
-.publication-actions {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.publication-btn {
-  flex: 1;
-  padding: 0.65rem 1rem;
-  border: 1.5px solid var(--forest-700);
-  background: white;
-  color: var(--forest-700);
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: all 0.2s;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.publication-btn:hover {
-  background: var(--forest-700);
-  color: white;
-}
-
-.publication-btn-primary {
-  background: var(--gold-500);
-  border-color: var(--gold-500);
-  color: white;
-}
-
-.publication-btn-primary:hover {
-  background: var(--gold-600);
-  border-color: var(--gold-600);
-}
-
-.featured-section {
-  background: linear-gradient(135deg, var(--forest-700) 0%, var(--forest-600) 100%);
-  color: white;
-  padding: 2.5rem 2rem;
-  margin-bottom: 3rem;
-  border-radius: 3px;
-}
-
-.featured-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-@media (max-width: 768px) {
-  .featured-content {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
-.featured-cover {
-  width: 100%;
-  max-width: 300px;
-  aspect-ratio: 3/4;
-  background: rgba(255,255,255,0.1);
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-}
-
-.featured-info h3 {
-  font-size: 1.75rem;
-  margin-bottom: 1rem;
-}
-
-.featured-info p {
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-  opacity: 0.95;
-}
-
-.featured-btn {
-  display: inline-block;
-  padding: 0.8rem 2rem;
-  background: var(--gold-500);
-  color: white;
-  text-decoration: none;
-  border-radius: 3px;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.featured-btn:hover {
-  background: var(--gold-600);
-}
-</style>
+</script>
 </head>
 <body data-page="publications">
 <a class="skip-link" href="#main">Skip to main content</a>
