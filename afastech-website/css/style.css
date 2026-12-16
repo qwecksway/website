@@ -260,7 +260,7 @@ textarea:focus-visible {
 
 .nav-trigger::after {
   content: "";
-  display: inline-block;
+  display: none;
   width: 5px;
   height: 5px;
   border-right: 2px solid currentColor;
@@ -300,11 +300,21 @@ textarea:focus-visible {
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold-500);
   border-radius: var(--radius);
-  display: none;
+  display: flex;
   flex-direction: column;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   z-index: 1000;
   overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.nav-dropdown:hover .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .nav-dropdown.active .nav-menu {
@@ -377,6 +387,10 @@ textarea:focus-visible {
     min-height: auto;
   }
 
+  .nav-trigger::after {
+    display: inline-block;
+  }
+
   .nav-menu {
     position: static;
     border: none;
@@ -388,6 +402,11 @@ textarea:focus-visible {
     margin-left: 1rem;
     margin-top: 0.25rem;
     min-width: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    display: none;
+    transition: none;
   }
 
   .nav-dropdown.active .nav-menu {

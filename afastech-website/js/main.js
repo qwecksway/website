@@ -2,121 +2,128 @@
 (function () {
   "use strict";
 
-  // Dropdown menu functionality
-  document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
-    var trigger = dropdown.querySelector(".nav-trigger");
-    if (!trigger) return;
+  // Dropdown menu functionality - ONLY on mobile (max-width: 1080px)
+  function initializeDropdowns() {
+    // Only attach click handlers on mobile
+    if (window.innerWidth > 1080) return;
 
-    trigger.addEventListener("click", function (e) {
-      e.preventDefault();
-      var isExpanded = trigger.getAttribute("aria-expanded") === "true";
-      
-      // Close all other dropdowns
-      document.querySelectorAll(".nav-dropdown").forEach(function (other) {
-        if (other !== dropdown) {
-          other.classList.remove("active");
-          var otherTrigger = other.querySelector(".nav-trigger");
-          if (otherTrigger) {
-            otherTrigger.setAttribute("aria-expanded", "false");
-          }
-        }
-      });
+    document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
+      var trigger = dropdown.querySelector(".nav-trigger");
+      if (!trigger) return;
 
-      // Toggle current dropdown
-      if (isExpanded) {
-        dropdown.classList.remove("active");
-        trigger.setAttribute("aria-expanded", "false");
-      } else {
-        dropdown.classList.add("active");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    // Close dropdown when clicking a menu item
-    dropdown.querySelectorAll(".nav-menu a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        dropdown.classList.remove("active");
-        trigger.setAttribute("aria-expanded", "false");
-      });
-    });
-  });
-
-  // Close dropdowns when clicking outside
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest(".nav-dropdown")) {
-      document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
-        dropdown.classList.remove("active");
-        var trigger = dropdown.querySelector(".nav-trigger");
-        if (trigger) {
-          trigger.setAttribute("aria-expanded", "false");
-        }
-      });
-    }
-  });
-
-  // Keyboard navigation for dropdowns
-  document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
-    var trigger = dropdown.querySelector(".nav-trigger");
-    var menu = dropdown.querySelector(".nav-menu");
-    if (!trigger || !menu) return;
-
-    trigger.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown") {
+      trigger.addEventListener("click", function (e) {
         e.preventDefault();
-        dropdown.classList.add("active");
-        trigger.setAttribute("aria-expanded", "true");
-        var firstLink = menu.querySelector("a");
-        if (firstLink) firstLink.focus();
-      }
-    });
-
-    menu.querySelectorAll("a").forEach(function (link, index) {
-      link.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          var nextLink = menu.querySelectorAll("a")[index + 1];
-          if (nextLink) nextLink.focus();
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          if (index === 0) {
-            trigger.focus();
-            dropdown.classList.remove("active");
-            trigger.setAttribute("aria-expanded", "false");
-          } else {
-            var prevLink = menu.querySelectorAll("a")[index - 1];
-            if (prevLink) prevLink.focus();
+        var isExpanded = trigger.getAttribute("aria-expanded") === "true";
+        
+        // Close all other dropdowns
+        document.querySelectorAll(".nav-dropdown").forEach(function (other) {
+          if (other !== dropdown) {
+            other.classList.remove("active");
+            var otherTrigger = other.querySelector(".nav-trigger");
+            if (otherTrigger) {
+              otherTrigger.setAttribute("aria-expanded", "false");
+            }
           }
-        } else if (e.key === "Escape") {
-          e.preventDefault();
+        });
+
+        // Toggle current dropdown
+        if (isExpanded) {
           dropdown.classList.remove("active");
           trigger.setAttribute("aria-expanded", "false");
-          trigger.focus();
+        } else {
+          dropdown.classList.add("active");
+          trigger.setAttribute("aria-expanded", "true");
         }
       });
-    });
-  });
 
-  // Mobile dropdown handling
-  if (window.innerWidth <= 1080) {
-    document.querySelectorAll(".nav-trigger").forEach(function (trigger) {
-      var dropdown = trigger.closest(".nav-dropdown");
-      trigger.addEventListener("click", function (e) {
-        // On mobile, prevent dropdown from opening when clicking through to link
-        if (window.innerWidth <= 1080) {
-          var menu = dropdown.querySelector(".nav-menu");
-          if (menu) {
-            menu.querySelectorAll("a").forEach(function (link) {
-              link.addEventListener("click", function () {
-                nav.classList.remove("open");
-                toggle.setAttribute("aria-expanded", "false");
-              });
-            });
+      // Close dropdown when clicking a menu item
+      dropdown.querySelectorAll(".nav-menu a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          dropdown.classList.remove("active");
+          trigger.setAttribute("aria-expanded", "false");
+        });
+      });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-dropdown")) {
+        document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
+          dropdown.classList.remove("active");
+          var trigger = dropdown.querySelector(".nav-trigger");
+          if (trigger) {
+            trigger.setAttribute("aria-expanded", "false");
           }
+        });
+      }
+    });
+
+    // Keyboard navigation for dropdowns
+    document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
+      var trigger = dropdown.querySelector(".nav-trigger");
+      var menu = dropdown.querySelector(".nav-menu");
+      if (!trigger || !menu) return;
+
+      trigger.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          dropdown.classList.add("active");
+          trigger.setAttribute("aria-expanded", "true");
+          var firstLink = menu.querySelector("a");
+          if (firstLink) firstLink.focus();
         }
+      });
+
+      menu.querySelectorAll("a").forEach(function (link, index) {
+        link.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            var nextLink = menu.querySelectorAll("a")[index + 1];
+            if (nextLink) nextLink.focus();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (index === 0) {
+              trigger.focus();
+              dropdown.classList.remove("active");
+              trigger.setAttribute("aria-expanded", "false");
+            } else {
+              var prevLink = menu.querySelectorAll("a")[index - 1];
+              if (prevLink) prevLink.focus();
+            }
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            dropdown.classList.remove("active");
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.focus();
+          }
+        });
       });
     });
   }
 
+  // Initialize dropdowns on page load
+  initializeDropdowns();
+
+  // Re-initialize dropdowns on resize if viewport changes
+  var resizeTimer;
+  var lastBreakpoint = window.innerWidth > 1080 ? "desktop" : "mobile";
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var currentBreakpoint = window.innerWidth > 1080 ? "desktop" : "mobile";
+      if (currentBreakpoint !== lastBreakpoint) {
+        lastBreakpoint = currentBreakpoint;
+        // Reset all dropdowns when breakpoint changes
+        document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
+          dropdown.classList.remove("active");
+          var trigger = dropdown.querySelector(".nav-trigger");
+          if (trigger) trigger.setAttribute("aria-expanded", "false");
+        });
+        // Re-initialize for new viewport
+        initializeDropdowns();
+      }
+    }, 250);
+  });
 
   // Mark current page in nav using body[data-page]
   var page = document.body.getAttribute("data-page");
