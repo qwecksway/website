@@ -131,7 +131,26 @@
   function initializeInstitutionalMenu() {
     var header = document.querySelector(".site-header");
     var actions = header && header.querySelector(".nav-actions");
+    var nav = header && header.querySelector(".main-nav");
+    var toggle = header && header.querySelector(".nav-toggle");
     if (!header || !actions) return;
+
+    // Mobile navigation toggle for smaller screens
+    if (toggle && nav) {
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
+      });
+
+      // Close nav when clicking a link
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
 
     var trigger = document.createElement("button");
     trigger.type = "button";
