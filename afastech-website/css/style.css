@@ -311,9 +311,19 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-/* Keep dropdown visible while hovering over it or the trigger */
-.nav-dropdown:hover .nav-menu,
-.nav-dropdown:has(.nav-menu:hover) .nav-menu {
+/* Invisible bridge between trigger and menu to prevent hover gap */
+.nav-dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0.5rem;
+  pointer-events: auto;
+}
+
+/* Show menu on hover of dropdown or the bridge/menu */
+.nav-dropdown:hover .nav-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -393,6 +403,10 @@ textarea:focus-visible {
     display: inline-block;
   }
 
+  .nav-dropdown::after {
+    display: none;
+  }
+
   .nav-menu {
     position: static;
     border: none;
@@ -418,6 +432,7 @@ textarea:focus-visible {
   .nav-menu a {
     padding: 0.5rem 0;
     font-size: 0.9rem;
+  }
   }
 
   .main-nav .mobile-nav-action {
