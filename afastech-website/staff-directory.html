@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Directory — AFASTECH</title>
+<meta name="description" content="Searchable staff directory with verified profiles and contact information.">
+<link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.search-container { margin:2rem 0; }
+.search-input { width:100%; padding:0.8rem 1.2rem; font-size:1rem; border:1px solid var(--forest-300); border-radius:3px; font-family:inherit; }
+.search-input:focus { outline:none; border-color:var(--gold-600); box-shadow:0 0 0 3px rgba(179,132,31,0.1); }
+.filter-tabs { display:flex; gap:0.5rem; margin:1.5rem 0; flex-wrap:wrap; }
+.filter-tabs button { padding:0.6rem 1.2rem; background:var(--paper-100); border:1px solid var(--forest-300); border-radius:3px; font-size:0.9rem; cursor:pointer; transition:all 0.2s; }
+.filter-tabs button.active { background:var(--gold-600); color:white; border-color:var(--gold-700); }
+.staff-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem; margin:2rem 0; }
+.staff-card { background:white; border:1px solid var(--forest-200); border-radius:3px; overflow:hidden; transition:all 0.3s; }
+.staff-card:hover { border-color:var(--gold-600); box-shadow:0 4px 12px rgba(60,115,80,0.1); transform:translateY(-2px); }
+.staff-photo { width:100%; height:160px; background:linear-gradient(135deg, var(--forest-600), var(--forest-500)); display:flex; align-items:center; justify-content:center; color:white; font-size:0.9rem; }
+.staff-info { padding:1.2rem; }
+.staff-name { font-size:0.95rem; font-weight:600; color:var(--forest-800); margin-bottom:0.3rem; }
+.staff-role { font-size:0.85rem; color:var(--gold-600); margin-bottom:0.8rem; }
+.staff-dept { font-size:0.85rem; color:var(--forest-500); margin-bottom:0.8rem; }
+.staff-contact { font-size:0.85rem; }
+.staff-contact a { color:var(--forest-600); text-decoration:none; }
+.staff-contact a:hover { color:var(--gold-600); }
+.no-results { text-align:center; padding:3rem 1.5rem; color:var(--forest-500); }
+@media (max-width:1080px) { .staff-grid { grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1rem; } }
+@media (max-width:640px) { .staff-grid { grid-template-columns:1fr; } .filter-tabs { flex-direction:column; } .filter-tabs button { width:100%; } }
+</style>
+</head>
+<body data-page="directory">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="announce-bar">
+    <div class="announce-track">
+      <span class="announce-copy">🎓 Admissions Open — <a href="admissions.html">Apply Now</a></span>
+      <span class="announce-copy" aria-hidden="true">🎓 Admissions Open — <a href="admissions.html" tabindex="-1">Apply Now</a></span>
+    </div>
+  </div>
+  <div class="container nav-row">
+    <a class="brand" href="index.html">
+      <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+      <span class="brand-text"><span class="brand-name">AFASTECH</span><span class="brand-sub">Afadjato Senior High Technical School</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-trigger" aria-label="Toggle About menu" aria-expanded="false" aria-controls="nav-about">
+        <span>About</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-about">
+        <div class="nav-menu">
+          <a href="about.html">History of the School</a>
+          <a href="about.html">Vision and Mission</a>
+          <a href="about.html">Core Values</a>
+          <a href="about.html">School Crest and Motto</a>
+          <a href="about.html">Headmistress's Message</a>
+          <a href="governance.html">School Leadership</a>
+          <a href="governance.html">Board of Governors</a>
+          <a href="governance.html">School Administration</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="about.html">School Profile</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Academics menu" aria-expanded="false" aria-controls="nav-academics">
+        <span>Academics</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-academics">
+        <div class="nav-menu">
+          <a href="academics-overview.html">Academic Overview</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="departments.html">Departments</a>
+          <a href="academics-overview.html">Teaching and Learning</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+          <a href="academics-overview.html">Academic Regulations</a>
+          <a href="academics-overview.html">Examination and Assessment</a>
+          <a href="academics-overview.html">Student Academic Support</a>
+          <a href="academics-overview.html">Learning Resources</a>
+          <a href="academics-overview.html">Digital Learning</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Admissions menu" aria-expanded="false" aria-controls="nav-admissions">
+        <span>Admissions</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-admissions">
+        <div class="nav-menu">
+          <a href="admissions.html">Admission Overview</a>
+          <a href="admission-requirements.html">Admission Requirements</a>
+          <a href="admission-process.html">Application Process</a>
+          <a href="admissions.html">Online Application</a>
+          <a href="admissions.html">CSSPS Placement</a>
+          <a href="admissions.html">Prospectus</a>
+          <a href="admission-fees.html">School Fees and Approved Charges</a>
+          <a href="admissions.html">Frequently Asked Questions</a>
+          <a href="admissions.html">Admission Announcements</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Campus Life menu" aria-expanded="false" aria-controls="nav-campus">
+        <span>Campus Life</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-campus">
+        <div class="nav-menu">
+          <a href="campus.html">Campus Overview</a>
+          <a href="campus.html">Boarding Facilities</a>
+          <a href="campus.html">Classrooms</a>
+          <a href="campus.html">ICT Laboratory</a>
+          <a href="campus.html">Technical Workshops</a>
+          <a href="campus.html">Library</a>
+          <a href="campus.html">Sports and Recreation</a>
+          <a href="campus.html">Clubs and Societies</a>
+          <a href="campus.html">Student Welfare</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Governance menu" aria-expanded="false" aria-controls="nav-governance">
+        <span>Governance & Admin</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-governance">
+        <div class="nav-menu">
+          <a href="governance.html">School Board</a>
+          <a href="governance.html">Management</a>
+          <a href="governance.html">Headmistress</a>
+          <a href="governance.html">Assistant Headmaster</a>
+          <a href="governance.html">Heads of Department</a>
+          <a href="governance.html">Administrative Offices</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="governance.html">School Policies</a>
+          <a href="governance.html">Official Documents</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle News & Media menu" aria-expanded="false" aria-controls="nav-news">
+        <span>News & Media</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-news">
+        <div class="nav-menu">
+          <a href="news.html">Latest News</a>
+          <a href="news.html">School Announcements</a>
+          <a href="events.html">Events Calendar</a>
+          <a href="news.html">Press Releases</a>
+          <a href="news.html">Photo Gallery</a>
+          <a href="news.html">Video Gallery</a>
+          <a href="news.html">Achievements</a>
+          <a href="news.html">School Publications</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Digital Services menu" aria-expanded="false" aria-controls="nav-services">
+        <span>Digital Services</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-services">
+        <div class="nav-menu">
+          <a href="services-directory.html">Services Directory</a>
+          <a href="portal-student.html">Student Portal</a>
+          <a href="portal-staff.html">Staff Portal</a>
+          <a href="admissions.html">Online Admissions</a>
+          <a href="#" onclick="alert('Contact the school for academic results');return false;">Academic Results</a>
+          <a href="portal-student.html">Student Registration</a>
+          <a href="portal-staff.html">Staff Services</a>
+          <a href="#" onclick="alert('E-Learning platform - Coming soon');return false;">E-Learning</a>
+          <a href="news.html">School Announcements</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-header" href="portal-student.html">Student Portal</a>
+      <a class="btn btn-outline btn-header" href="portal-staff.html">Staff Portal</a>
+      <a class="btn btn-primary btn-header" href="admissions.html">Apply Now</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <img class="hero-contours" src="assets/contours.svg" alt="" style="opacity:0.3;">
+    <div class="container" style="position:relative; z-index:2;">
+      <span class="breadcrumb"><a href="index.html">Home</a> / <a href="governance.html">Governance</a> / Staff Directory</span>
+      <h1>Staff Directory</h1>
+      <p>Verified staff profiles and contact information.</p>
+    </div>
+    <div class="page-hero-image-placeholder" role="img" aria-label="Image placeholder for school staff">
+      <span>Staff image placeholder</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Find Staff</span><h2>Searchable staff directory</h2></div>
+        <p>Search for staff members by name or filter by department.</p>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by name or title...">
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Staff</button>
+        <button class="filter-btn" data-filter="leadership">Leadership</button>
+        <button class="filter-btn" data-filter="science">Science</button>
+        <button class="filter-btn" data-filter="languages">Languages</button>
+        <button class="filter-btn" data-filter="business">Business</button>
+        <button class="filter-btn" data-filter="administration">Administration</button>
+      </div>
+
+      <div id="staffContainer" class="staff-grid">
+        <!-- Leadership -->
+        <div class="staff-card" data-dept="leadership">
+          <div class="staff-photo">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+          </div>
+          <div class="staff-info">
+            <div class="staff-name">Ms. Ophylia Kumah</div>
+            <div class="staff-role">Headmistress</div>
+            <div class="staff-dept">School Leadership</div>
+            <div class="staff-contact">
+              <a href="tel:0248962693" title="Call">📞</a>
+              <a href="mailto:headmistress@afastech.edu.gh" title="Email">✉️</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note about verified profiles -->
+      </div>
+
+      <div style="margin-top:3rem; padding:1.6rem; background:var(--paper-100); border-left:3px solid var(--gold-600); border-radius:3px;">
+        <p style="margin:0; color:var(--forest-700);"><strong>Staff Directory Update</strong></p>
+        <p style="font-size:0.9rem; color:var(--forest-600); margin-top:0.5rem;">This directory displays verified staff profiles with authentic information and photographs only. Additional verified staff contact information will be added as profiles are confirmed and published. For general inquiries, contact the main office at <a href="tel:0248962693">0248962693</a> or <a href="mailto:afadjatoseniorhightech@gmail.com">afadjatoseniorhightech@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+          <span>AFASTECH</span>
+        </div>
+        <p style="color:var(--forest-100); max-width:32ch;">Knowledge, Integrity, Patriotism. Gbledi Gbogame, Hohoe Municipal, Volta Region, Ghana. Est. 1987.</p>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tel:0248962693" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Call AFASTECH">📞</a>
+          <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Email AFASTECH">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Governance</h5>
+        <ul>
+          <li><a href="governance.html">School Board</a></li>
+          <li><a href="governance.html">Management</a></li>
+          <li><a href="governance.html">Heads of Department</a></li>
+          <li><a href="staff-directory.html">Staff Directory</a></li>
+          <li><a href="governance.html">School Policies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Academics</h5>
+        <ul>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="academics-overview.html">Academic Calendar</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Get in Touch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Portals</h5>
+        <ul>
+          <li><a href="portal-student.html">Student Portal</a></li>
+          <li><a href="portal-staff.html">Staff Portal</a></li>
+          <li><a href="first-year-registration.html">First-Year Registration</a></li>
+          <li><a href="admissions.html">Apply Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li style="margin-bottom:0.5rem;">
+            <strong style="color:var(--forest-100); display:block; font-size:0.85rem;">Phone</strong>
+            <a href="tel:0248962693" style="color:var(--forest-100);">0248962693</a>
+          </li>
+          <li style="margin-bottom:0.5rem;">
+            <strong style="color:var(--forest-100); display:block; font-size:0.85rem;">Email</strong>
+            <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--forest-100);">afadjatoseniorhightech@gmail.com</a>
+          </li>
+          <li>
+            <strong style="color:var(--forest-100); display:block; font-size:0.85rem;">Location</strong>
+            <span style="color:var(--forest-100);">Gbledi Gbogame<br>Hohoe, Volta Region</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <span>© <span data-year></span> Afadjato Senior High Technical School. All rights reserved.</span>
+        <div style="display:flex; gap:1.2rem; font-size:0.85rem;">
+          <a href="governance.html" style="color:var(--forest-100);">Governance</a>
+          <a href="contact.html" style="color:var(--forest-100);">Contact</a>
+          <a href="#" style="color:var(--forest-100);">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('searchInput');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const staffCards = document.querySelectorAll('.staff-card');
+
+  function filterStaff() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+    let visibleCount = 0;
+
+    staffCards.forEach(card => {
+      const deptMatch = activeFilter === 'all' || card.dataset.dept === activeFilter;
+      const text = card.textContent.toLowerCase();
+      const searchMatch = text.includes(searchTerm);
+      
+      if (deptMatch && searchMatch) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    const container = document.getElementById('staffContainer');
+    if (visibleCount === 0 && staffCards.length > 1) {
+      let noResults = container.querySelector('.no-results');
+      if (!noResults) {
+        noResults = document.createElement('div');
+        noResults.className = 'no-results';
+        noResults.style.gridColumn = '1 / -1';
+        noResults.textContent = 'No staff members found. Try adjusting your search.';
+        container.appendChild(noResults);
+      }
+    } else {
+      const noResults = container.querySelector('.no-results');
+      if (noResults) noResults.remove();
+    }
+  }
+
+  searchInput.addEventListener('keyup', filterStaff);
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      filterStaff();
+    });
+  });
+});
+</script>
+</body>
+</html>
