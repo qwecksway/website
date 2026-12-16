@@ -2,9 +2,6 @@
 (function () {
   "use strict";
 
-  // Track if listeners have been initialized to prevent duplicates
-  var listenersInitialized = false;
-
   // Reset all dropdowns on page load
   function resetAllDropdowns() {
     document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
@@ -19,9 +16,9 @@
     // Only attach click handlers on mobile
     if (window.innerWidth > 1080) return;
 
-    // PREVENT DUPLICATE LISTENERS - only initialize once per session
-    if (listenersInitialized) return;
-    listenersInitialized = true;
+    // PREVENT DUPLICATE LISTENERS - use document.documentElement as persistent marker
+    if (document.documentElement.hasAttribute("data-dropdown-listeners")) return;
+    document.documentElement.setAttribute("data-dropdown-listeners", "true");
 
     // Use event delegation at the document level for nav triggers
     document.addEventListener("click", function (e) {
