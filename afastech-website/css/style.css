@@ -330,6 +330,9 @@ textarea:focus-visible {
 }
 
 .nav-dropdown.active .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   display: flex;
 }
 
