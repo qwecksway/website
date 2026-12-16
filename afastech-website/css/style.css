@@ -797,31 +797,83 @@ section { padding: 4.5rem 0; }
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 2rem;
+  grid-template-columns: 1.2fr repeat(7, 1fr);
+  gap: 1.8rem;
   margin-bottom: 2.5rem;
 }
-@media (max-width: 760px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+
+@media (max-width: 1240px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+    gap: 1.5rem;
+  }
 }
+
+@media (max-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  
+  .footer-brand-section {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 480px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .footer-bottom { flex-direction: column; }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .footer-brand-section {
+    grid-column: auto;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
 }
 .footer-brand { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
 .footer-brand .brand-crest { width: 36px; height: 36px; }
 .footer-brand span { font-family: var(--font-display); color: var(--white); font-size: 1.05rem; }
+
+.footer-brand-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-brand-section p {
+  color: var(--forest-100);
+  max-width: 35ch;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0.5rem 0 0.8rem 0;
+}
 .footer-col h5 {
   font-family: var(--font-label);
   color: var(--gold-300);
   font-size: 0.8rem;
   letter-spacing: 0.03em;
-  margin-bottom: 0.9rem;
+  margin: 0 0 0.9rem 0;
+  text-transform: uppercase;
+  font-weight: 600;
 }
+
 .footer-col ul { list-style: none; padding: 0; margin: 0; }
 .footer-col li { margin-bottom: 0.55rem; }
-.footer-col a { color: var(--forest-100); text-decoration: none; font-size: 0.92rem; }
-.footer-col a:hover { color: var(--gold-300); }
+.footer-col a {
+  color: var(--forest-100);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--gold-300);
+  text-decoration: underline;
+}
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,0.12);
   padding-top: 1.3rem;
