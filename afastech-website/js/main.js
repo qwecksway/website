@@ -2,6 +2,9 @@
 (function () {
   "use strict";
 
+  // Track if listeners have been initialized to prevent duplicates
+  var listenersInitialized = false;
+
   // Reset all dropdowns on page load
   function resetAllDropdowns() {
     document.querySelectorAll(".nav-dropdown").forEach(function (dropdown) {
@@ -15,6 +18,10 @@
   function initializeDropdowns() {
     // Only attach click handlers on mobile
     if (window.innerWidth > 1080) return;
+
+    // PREVENT DUPLICATE LISTENERS - only initialize once per session
+    if (listenersInitialized) return;
+    listenersInitialized = true;
 
     // Use event delegation at the document level for nav triggers
     document.addEventListener("click", function (e) {
@@ -93,21 +100,26 @@
 
     // Mobile navigation toggle for smaller screens
     if (toggle && nav) {
-      toggle.addEventListener("click", function (e) {
-        e.preventDefault();
-        nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
-      });
+      // Use data attribute to prevent duplicate listeners
+      if (!toggle.hasAttribute("data-listeners-attached")) {
+        toggle.addEventListener("click", function (e) {
+          e.preventDefault();
+          nav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
+        });
 
-      // Close nav when clicking any link in the nav (using event delegation)
-      document.addEventListener("click", function (e) {
-        var link = e.target.closest(".main-nav a");
-        if (link && window.innerWidth <= 1080) {
-          nav.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-          resetAllDropdowns();
-        }
-      }, false);
+        // Close nav when clicking any link in the nav (using event delegation)
+        document.addEventListener("click", function (e) {
+          var link = e.target.closest(".main-nav a");
+          if (link && window.innerWidth <= 1080) {
+            nav.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+            resetAllDropdowns();
+          }
+        }, false);
+
+        toggle.setAttribute("data-listeners-attached", "true");
+      }
     }
 
     var trigger = document.createElement("button");
