@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — AFASTECH</title>
+<meta name="description" content="Photo and video galleries showcasing AFASTECH's campus, facilities, and student life.">
+<link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.gallery-filters {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--forest-700);
+  background: white;
+  color: var(--forest-700);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--gold-500);
+  color: var(--gold-500);
+}
+
+.filter-btn.active {
+  background: var(--forest-700);
+  color: white;
+  border-color: var(--forest-700);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1080px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 1;
+  background: var(--paper-200);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(18, 40, 28, 0.15);
+}
+
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(18, 40, 28, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  opacity: 1;
+}
+
+.gallery-item-title {
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.gallery-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.gallery-modal.active {
+  display: flex;
+}
+
+.gallery-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.gallery-modal img,
+.gallery-modal video {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.gallery-modal-caption {
+  color: white;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.gallery-modal-close {
+  position: absolute;
+  top: -2rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .gallery-modal-close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .gallery-modal-content {
+    max-width: 100%;
+  }
+
+  .gallery-modal img,
+  .gallery-modal video {
+    max-height: 70vh;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--forest-700);
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+</style>
+</head>
+<body data-page="gallery">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="announce-bar">
+    <div class="announce-track">
+      <span class="announce-copy">🎓 Admissions Open — <a href="admissions.html">Apply Now</a></span>
+      <span class="announce-copy" aria-hidden="true">🎓 Admissions Open — <a href="admissions.html" tabindex="-1">Apply Now</a></span>
+    </div>
+  </div>
+  <div class="container nav-row">
+    <a class="brand" href="index.html">
+      <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+      <span class="brand-text"><span class="brand-name">AFASTECH</span><span class="brand-sub">Afadjato Senior High Technical School</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-trigger" aria-label="Toggle About menu" aria-expanded="false" aria-controls="nav-about">
+        <span>About</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-about">
+        <div class="nav-menu">
+          <a href="about.html">History of the School</a>
+          <a href="about.html">Vision and Mission</a>
+          <a href="about.html">Core Values</a>
+          <a href="about.html">School Crest and Motto</a>
+          <a href="about.html">Headmistress's Message</a>
+          <a href="governance.html">School Leadership</a>
+          <a href="governance.html">Board of Governors</a>
+          <a href="governance.html">School Administration</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="about.html">School Profile</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Academics menu" aria-expanded="false" aria-controls="nav-academics">
+        <span>Academics</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-academics">
+        <div class="nav-menu">
+          <a href="academics-overview.html">Academic Overview</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="departments.html">Departments</a>
+          <a href="academics-overview.html">Teaching and Learning</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+          <a href="academics-overview.html">Academic Regulations</a>
+          <a href="academics-overview.html">Examination and Assessment</a>
+          <a href="academics-overview.html">Student Academic Support</a>
+          <a href="academics-overview.html">Learning Resources</a>
+          <a href="academics-overview.html">Digital Learning</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Admissions menu" aria-expanded="false" aria-controls="nav-admissions">
+        <span>Admissions</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-admissions">
+        <div class="nav-menu">
+          <a href="admissions.html">Admission Overview</a>
+          <a href="admission-requirements.html">Admission Requirements</a>
+          <a href="admission-process.html">Application Process</a>
+          <a href="admissions.html">Online Application</a>
+          <a href="admissions.html">CSSPS Placement</a>
+          <a href="admissions.html">Prospectus</a>
+          <a href="admission-fees.html">School Fees and Approved Charges</a>
+          <a href="admissions.html">Frequently Asked Questions</a>
+          <a href="admissions.html">Admission Announcements</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Campus Life menu" aria-expanded="false" aria-controls="nav-campus">
+        <span>Campus Life</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-campus">
+        <div class="nav-menu">
+          <a href="campus.html">Campus Overview</a>
+          <a href="campus.html">Boarding Facilities</a>
+          <a href="campus.html">Classrooms</a>
+          <a href="campus.html">ICT Laboratory</a>
+          <a href="campus.html">Technical Workshops</a>
+          <a href="campus.html">Library</a>
+          <a href="campus.html">Sports and Recreation</a>
+          <a href="campus.html">Clubs and Societies</a>
+          <a href="campus.html">Student Welfare</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Governance menu" aria-expanded="false" aria-controls="nav-governance">
+        <span>Governance & Admin</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-governance">
+        <div class="nav-menu">
+          <a href="governance.html">School Board</a>
+          <a href="governance.html">Management</a>
+          <a href="governance.html">Headmistress</a>
+          <a href="governance.html">Assistant Headmaster</a>
+          <a href="governance.html">Heads of Department</a>
+          <a href="governance.html">Administrative Offices</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="governance.html">School Policies</a>
+          <a href="governance.html">Official Documents</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle News & Media menu" aria-expanded="false" aria-controls="nav-news">
+        <span>News & Media</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-news">
+        <div class="nav-menu">
+          <a href="news.html">Latest News</a>
+          <a href="news.html">School Announcements</a>
+          <a href="events.html">Events Calendar</a>
+          <a href="news.html">Press Releases</a>
+          <a href="gallery.html">Photo Gallery</a>
+          <a href="gallery.html">Video Gallery</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="publications.html">School Publications</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Digital Services menu" aria-expanded="false" aria-controls="nav-services">
+        <span>Digital Services</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-services">
+        <div class="nav-menu">
+          <a href="services-directory.html">Services Directory</a>
+          <a href="portal-student.html">Student Portal</a>
+          <a href="portal-staff.html">Staff Portal</a>
+          <a href="admissions.html">Online Admissions</a>
+          <a href="#" onclick="alert('Contact the school for academic results');return false;">Academic Results</a>
+          <a href="portal-student.html">Student Registration</a>
+          <a href="portal-staff.html">Staff Services</a>
+          <a href="#" onclick="alert('E-Learning platform - Coming soon');return false;">E-Learning</a>
+          <a href="news.html">School Announcements</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-header" href="portal-student.html">Student Portal</a>
+      <a class="btn btn-outline btn-header" href="portal-staff.html">Staff Portal</a>
+      <a class="btn btn-primary btn-header" href="admissions.html">Apply Now</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <img class="hero-contours" src="assets/contours.svg" alt="" style="opacity:0.3;">
+    <div class="container" style="position:relative; z-index:2;">
+      <span class="breadcrumb"><a href="index.html">Home</a> / <a href="news.html">News & Media</a> / Gallery</span>
+      <h1>Gallery</h1>
+      <p>Visual memories from AFASTECH's campus, activities and events.</p>
+    </div>
+    <div class="page-hero-image-placeholder" role="img" aria-label="Image placeholder for AFASTECH gallery">
+      <span>Gallery image placeholder</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Visual Stories</span>
+        <h2>Photo & Video Gallery</h2>
+        <p>Explore our comprehensive gallery of campus facilities, student activities, academic programmes and community events.</p>
+      </div>
+
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="campus">Campus</button>
+        <button class="filter-btn" data-filter="academics">Academics</button>
+        <button class="filter-btn" data-filter="activities">Activities</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <article class="gallery-item" data-category="campus">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Campus entrance</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Campus Entrance</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="campus">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Main quadrangle</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Main Quadrangle</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="academics">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>ICT laboratory</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">ICT Laboratory</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="academics">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Technical workshop</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Technical Workshop</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="campus">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>School library</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">School Library</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="activities">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Sports day</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Sports Day</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="activities">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Club activities</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Club Activities</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="events">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Graduation ceremony</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Graduation Ceremony</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="events">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Prize-giving day</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Prize-Giving Day</div>
+          </div>
+        </article>
+
+        <article class="gallery-item" data-category="campus">
+          <div class="page-hero-image-placeholder" style="width:100%; height:100%; margin:0;">
+            <span>Boarding facilities</span>
+          </div>
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-title">Boarding Facilities</div>
+          </div>
+        </article>
+      </div>
+
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <h3>No items found</h3>
+        <p>No gallery items match the selected filter. Please try another category.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="gallery-modal" id="gallery-modal">
+  <div class="gallery-modal-content" id="modal-content">
+    <button class="gallery-modal-close" id="modal-close">&times;</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest"><span>AFASTECH</span></div>
+        <p style="color:var(--forest-100); max-width:32ch;">Knowledge, Integrity, Patriotism. Gbledi Gbogame, Hohoe Municipal, Volta Region, Ghana. Est. 1987.</p>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tel:0248962693" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Call AFASTECH">📞</a>
+          <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Email AFASTECH">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>News & Media</h5>
+        <ul>
+          <li><a href="news.html">Latest News</a></li>
+          <li><a href="news.html">School Announcements</a></li>
+          <li><a href="events.html">Events Calendar</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h5>Academics</h5><ul>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="academics-overview.html">Academic Overview</a></li>
+        <li><a href="academics-overview.html">Learning Resources</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Quick Access</h5><ul>
+        <li><a href="portal-student.html">Student Portal</a></li>
+        <li><a href="portal-staff.html">Staff Portal</a></li>
+        <li><a href="admissions.html">Apply Now</a></li>
+        <li><a href="services-directory.html">Services</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <span>© <span data-year></span> Afadjato Senior High Technical School. All rights reserved.</span>
+        <div style="display:flex; gap:1.2rem; font-size:0.85rem;">
+          <a href="about.html#leadership" style="color:var(--forest-100);">Leadership</a>
+          <a href="contact.html" style="color:var(--forest-100);">Contact</a>
+          <a href="#" style="color:var(--forest-100);">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const emptyState = document.getElementById('empty-state');
+  const galleryGrid = document.getElementById('gallery-grid');
+  const modal = document.getElementById('gallery-modal');
+  const modalContent = document.getElementById('modal-content');
+  const modalClose = document.getElementById('modal-close');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const filter = this.getAttribute('data-filter');
+      
+      filterBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      let visibleCount = 0;
+      galleryItems.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.style.display = '';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  });
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', function() {
+      const title = this.querySelector('.gallery-item-title')?.textContent || 'Gallery Item';
+      const placeholder = this.querySelector('.page-hero-image-placeholder');
+      
+      let content = `<button class="gallery-modal-close" id="modal-close">&times;</button>`;
+      content += `<div class="gallery-modal-caption">${title}</div>`;
+      
+      if (placeholder) {
+        const placeholderClone = placeholder.cloneNode(true);
+        placeholderClone.style.cssText = 'width:100%; max-width:800px; aspect-ratio:4/3; margin:0 auto;';
+        modalContent.innerHTML = content;
+        modalContent.insertBefore(placeholderClone, modalContent.firstChild.nextSibling);
+      }
+
+      modal.classList.add('active');
+      
+      const newClose = modalContent.querySelector('.gallery-modal-close');
+      newClose.addEventListener('click', closeModal);
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievements — AFASTECH</title>
+<meta name="description" content="Student achievements, awards and recognitions at Afadjato Senior High Technical School.">
+<link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.achievements-filter {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--forest-700);
+  background: white;
+  color: var(--forest-700);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-tab:hover {
+  border-color: var(--gold-500);
+  color: var(--gold-500);
+}
+
+.filter-tab.active {
+  background: var(--forest-700);
+  color: white;
+  border-color: var(--forest-700);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1080px) {
+  .achievements-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .achievements-filter {
+    gap: 0.5rem;
+  }
+
+  .filter-tab {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.achievement-card {
+  background: white;
+  border: 1px solid var(--paper-200);
+  border-radius: 3px;
+  padding: 1.75rem;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-card:hover {
+  border-color: var(--gold-500);
+  box-shadow: 0 8px 16px rgba(179, 132, 31, 0.1);
+  transform: translateY(-2px);
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.achievement-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--forest-700);
+  margin-bottom: 0.5rem;
+}
+
+.achievement-year {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.achievement-card p {
+  color: var(--forest-600);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.achievement-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--paper-200);
+  font-size: 0.9rem;
+  color: var(--forest-600);
+}
+
+.achievement-details strong {
+  color: var(--forest-700);
+}
+
+.achievement-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  background: var(--paper-100);
+  color: var(--forest-700);
+  border-radius: 2px;
+  margin-top: 1rem;
+}
+
+.stats-section {
+  background: linear-gradient(135deg, var(--forest-700) 0%, var(--forest-600) 100%);
+  color: white;
+  padding: 2.5rem 1.5rem;
+  margin-bottom: 3rem;
+  border-radius: 3px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-500);
+  margin-bottom: 0.5rem;
+}
+
+.stat-item p {
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--forest-700);
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+</style>
+</head>
+<body data-page="achievements">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="announce-bar">
+    <div class="announce-track">
+      <span class="announce-copy">🎓 Admissions Open — <a href="admissions.html">Apply Now</a></span>
+      <span class="announce-copy" aria-hidden="true">🎓 Admissions Open — <a href="admissions.html" tabindex="-1">Apply Now</a></span>
+    </div>
+  </div>
+  <div class="container nav-row">
+    <a class="brand" href="index.html">
+      <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+      <span class="brand-text"><span class="brand-name">AFASTECH</span><span class="brand-sub">Afadjato Senior High Technical School</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-trigger" aria-label="Toggle About menu" aria-expanded="false" aria-controls="nav-about">
+        <span>About</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-about">
+        <div class="nav-menu">
+          <a href="about.html">History of the School</a>
+          <a href="about.html">Vision and Mission</a>
+          <a href="about.html">Core Values</a>
+          <a href="about.html">School Crest and Motto</a>
+          <a href="about.html">Headmistress's Message</a>
+          <a href="governance.html">School Leadership</a>
+          <a href="governance.html">Board of Governors</a>
+          <a href="governance.html">School Administration</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="about.html">School Profile</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Academics menu" aria-expanded="false" aria-controls="nav-academics">
+        <span>Academics</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-academics">
+        <div class="nav-menu">
+          <a href="academics-overview.html">Academic Overview</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="departments.html">Departments</a>
+          <a href="academics-overview.html">Teaching and Learning</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+          <a href="academics-overview.html">Academic Regulations</a>
+          <a href="academics-overview.html">Examination and Assessment</a>
+          <a href="academics-overview.html">Student Academic Support</a>
+          <a href="academics-overview.html">Learning Resources</a>
+          <a href="academics-overview.html">Digital Learning</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Admissions menu" aria-expanded="false" aria-controls="nav-admissions">
+        <span>Admissions</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-admissions">
+        <div class="nav-menu">
+          <a href="admissions.html">Admission Overview</a>
+          <a href="admission-requirements.html">Admission Requirements</a>
+          <a href="admission-process.html">Application Process</a>
+          <a href="admissions.html">Online Application</a>
+          <a href="admissions.html">CSSPS Placement</a>
+          <a href="admissions.html">Prospectus</a>
+          <a href="admission-fees.html">School Fees and Approved Charges</a>
+          <a href="admissions.html">Frequently Asked Questions</a>
+          <a href="admissions.html">Admission Announcements</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Campus Life menu" aria-expanded="false" aria-controls="nav-campus">
+        <span>Campus Life</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-campus">
+        <div class="nav-menu">
+          <a href="campus.html">Campus Overview</a>
+          <a href="campus.html">Boarding Facilities</a>
+          <a href="campus.html">Classrooms</a>
+          <a href="campus.html">ICT Laboratory</a>
+          <a href="campus.html">Technical Workshops</a>
+          <a href="campus.html">Library</a>
+          <a href="campus.html">Sports and Recreation</a>
+          <a href="campus.html">Clubs and Societies</a>
+          <a href="campus.html">Student Welfare</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Governance menu" aria-expanded="false" aria-controls="nav-governance">
+        <span>Governance & Admin</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-governance">
+        <div class="nav-menu">
+          <a href="governance.html">School Board</a>
+          <a href="governance.html">Management</a>
+          <a href="governance.html">Headmistress</a>
+          <a href="governance.html">Assistant Headmaster</a>
+          <a href="governance.html">Heads of Department</a>
+          <a href="governance.html">Administrative Offices</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="governance.html">School Policies</a>
+          <a href="governance.html">Official Documents</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle News & Media menu" aria-expanded="false" aria-controls="nav-news">
+        <span>News & Media</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-news">
+        <div class="nav-menu">
+          <a href="news.html">Latest News</a>
+          <a href="news.html">School Announcements</a>
+          <a href="events.html">Events Calendar</a>
+          <a href="news.html">Press Releases</a>
+          <a href="gallery.html">Photo Gallery</a>
+          <a href="gallery.html">Video Gallery</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="publications.html">School Publications</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Digital Services menu" aria-expanded="false" aria-controls="nav-services">
+        <span>Digital Services</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-services">
+        <div class="nav-menu">
+          <a href="services-directory.html">Services Directory</a>
+          <a href="portal-student.html">Student Portal</a>
+          <a href="portal-staff.html">Staff Portal</a>
+          <a href="admissions.html">Online Admissions</a>
+          <a href="#" onclick="alert('Contact the school for academic results');return false;">Academic Results</a>
+          <a href="portal-student.html">Student Registration</a>
+          <a href="portal-staff.html">Staff Services</a>
+          <a href="#" onclick="alert('E-Learning platform - Coming soon');return false;">E-Learning</a>
+          <a href="news.html">School Announcements</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-header" href="portal-student.html">Student Portal</a>
+      <a class="btn btn-outline btn-header" href="portal-staff.html">Staff Portal</a>
+      <a class="btn btn-primary btn-header" href="admissions.html">Apply Now</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <img class="hero-contours" src="assets/contours.svg" alt="" style="opacity:0.3;">
+    <div class="container" style="position:relative; z-index:2;">
+      <span class="breadcrumb"><a href="index.html">Home</a> / <a href="news.html">News & Media</a> / Achievements</span>
+      <h1>Student Achievements</h1>
+      <p>Recognizing excellence, talent and distinction across all programmes.</p>
+    </div>
+    <div class="page-hero-image-placeholder" role="img" aria-label="Image placeholder for AFASTECH achievements">
+      <span>Achievements image placeholder</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>125+</h3>
+            <p>Academic Distinctions</p>
+          </div>
+          <div class="stat-item">
+            <h3>45+</h3>
+            <p>Sports Awards</p>
+          </div>
+          <div class="stat-item">
+            <h3>80+</h3>
+            <p>Co-Curricular Recognitions</p>
+          </div>
+          <div class="stat-item">
+            <h3>12</h3>
+            <p>National Competitions Won</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Excellence</span>
+        <h2>Notable Achievements</h2>
+        <p>AFASTECH students consistently distinguish themselves in academics, sports, arts and community service.</p>
+      </div>
+
+      <div class="achievements-filter">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="academic">Academic</button>
+        <button class="filter-tab" data-filter="sports">Sports</button>
+        <button class="filter-tab" data-filter="arts">Arts & Culture</button>
+        <button class="filter-tab" data-filter="service">Service</button>
+      </div>
+
+      <div class="achievements-grid" id="achievements-grid">
+        <article class="achievement-card" data-category="academic">
+          <span class="achievement-icon">🏆</span>
+          <span class="achievement-year">2024</span>
+          <h3>Top WASSCE Performer</h3>
+          <p>Highest aggregate score in the West African Senior School Certificate Examination among all technical schools in the Volta Region.</p>
+          <div class="achievement-details">
+            <strong>Programme:</strong> General Arts<br/>
+            <strong>Recognition:</strong> National Distinction
+          </div>
+          <span class="achievement-category">Academic</span>
+        </article>
+
+        <article class="achievement-card" data-category="academic">
+          <span class="achievement-icon">📚</span>
+          <span class="achievement-year">2024</span>
+          <h3>Science Olympiad Winner</h3>
+          <p>AFASTECH team achieved first place in the National Science and Mathematics Olympiad, showcasing exceptional problem-solving skills.</p>
+          <div class="achievement-details">
+            <strong>Team:</strong> Agricultural Science Programme<br/>
+            <strong>Category:</strong> National Competition
+          </div>
+          <span class="achievement-category">Academic</span>
+        </article>
+
+        <article class="achievement-card" data-category="sports">
+          <span class="achievement-icon">⚽</span>
+          <span class="achievement-year">2024</span>
+          <h3>Inter-School Football Championship</h3>
+          <p>AFASTECH boys' football team won the Volta Region Secondary Schools Football Championship, undefeated throughout the tournament.</p>
+          <div class="achievement-details">
+            <strong>Event:</strong> Regional Championship<br/>
+            <strong>Result:</strong> First Place
+          </div>
+          <span class="achievement-category">Sports</span>
+        </article>
+
+        <article class="achievement-card" data-category="sports">
+          <span class="achievement-icon">🏃</span>
+          <span class="achievement-year">2024</span>
+          <h3>National Track & Field</h3>
+          <p>AFASTECH athletes secured multiple medals at the National Secondary Schools Athletic Championship in sprint and distance events.</p>
+          <div class="achievement-details">
+            <strong>Event:</strong> National Championships<br/>
+            <strong>Medals:</strong> 3 Gold, 2 Silver
+          </div>
+          <span class="achievement-category">Sports</span>
+        </article>
+
+        <article class="achievement-card" data-category="arts">
+          <span class="achievement-icon">🎭</span>
+          <span class="achievement-year">2024</span>
+          <h3>National Debate Championship</h3>
+          <p>AFASTECH debate team reached the national finals and won the Innovation Award for creative argumentation and presentation.</p>
+          <div class="achievement-details">
+            <strong>Category:</strong> Secondary Schools Division<br/>
+            <strong>Recognition:</strong> Special Award
+          </div>
+          <span class="achievement-category">Arts & Culture</span>
+        </article>
+
+        <article class="achievement-card" data-category="arts">
+          <span class="achievement-icon">🎨</span>
+          <span class="achievement-year">2023</span>
+          <h3>National Arts Festival Gold</h3>
+          <p>AFASTECH visual arts students won multiple awards at the National Secondary Schools Arts Festival in painting and sculpture.</p>
+          <div class="achievement-details">
+            <strong>Event:</strong> National Arts Festival<br/>
+            <strong>Award:</strong> Gold, Silver Categories
+          </div>
+          <span class="achievement-category">Arts & Culture</span>
+        </article>
+
+        <article class="achievement-card" data-category="service">
+          <span class="achievement-icon">🤝</span>
+          <span class="achievement-year">2024</span>
+          <h3>Community Service Excellence</h3>
+          <p>AFASTECH earned recognition for outstanding contributions to local community development, environmental conservation and social welfare programmes.</p>
+          <div class="achievement-details">
+            <strong>Initiative:</strong> Year-round Service Projects<br/>
+            <strong>Recognition:</strong> Municipal Award
+          </div>
+          <span class="achievement-category">Service</span>
+        </article>
+
+        <article class="achievement-card" data-category="academic">
+          <span class="achievement-icon">🔬</span>
+          <span class="achievement-year">2023</span>
+          <h3>Innovation & Technology Award</h3>
+          <p>Technical Skills students won a regional award for a sustainable agricultural technology prototype developed in school workshops.</p>
+          <div class="achievement-details">
+            <strong>Programme:</strong> Technical Skills<br/>
+            <strong>Category:</strong> Innovation
+          </div>
+          <span class="achievement-category">Academic</span>
+        </article>
+
+        <article class="achievement-card" data-category="sports">
+          <span class="achievement-icon">🏐</span>
+          <span class="achievement-year">2023</span>
+          <h3>Inter-School Volleyball Championship</h3>
+          <p>Both girls' and boys' volleyball teams qualified for national finals, with the girls' team winning the Volta Region championship title.</p>
+          <div class="achievement-details">
+            <strong>Event:</strong> Regional Championship<br/>
+            <strong>Result:</strong> Girls - 1st, Boys - Qualified National
+          </div>
+          <span class="achievement-category">Sports</span>
+        </article>
+      </div>
+
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <h3>No achievements found</h3>
+        <p>No achievements match the selected category. Please try another filter.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest"><span>AFASTECH</span></div>
+        <p style="color:var(--forest-100); max-width:32ch;">Knowledge, Integrity, Patriotism. Gbledi Gbogame, Hohoe Municipal, Volta Region, Ghana. Est. 1987.</p>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tel:0248962693" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Call AFASTECH">📞</a>
+          <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Email AFASTECH">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>News & Media</h5>
+        <ul>
+          <li><a href="news.html">Latest News</a></li>
+          <li><a href="news.html">School Announcements</a></li>
+          <li><a href="events.html">Events Calendar</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h5>Academics</h5><ul>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="academics-overview.html">Academic Overview</a></li>
+        <li><a href="academics-overview.html">Learning Resources</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Quick Access</h5><ul>
+        <li><a href="portal-student.html">Student Portal</a></li>
+        <li><a href="portal-staff.html">Staff Portal</a></li>
+        <li><a href="admissions.html">Apply Now</a></li>
+        <li><a href="services-directory.html">Services</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <span>© <span data-year></span> Afadjato Senior High Technical School. All rights reserved.</span>
+        <div style="display:flex; gap:1.2rem; font-size:0.85rem;">
+          <a href="about.html#leadership" style="color:var(--forest-100);">Leadership</a>
+          <a href="contact.html" style="color:var(--forest-100);">Contact</a>
+          <a href="#" style="color:var(--forest-100);">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const achievementCards = document.querySelectorAll('.achievement-card');
+  const emptyState = document.getElementById('empty-state');
+
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const filter = this.getAttribute('data-filter');
+      
+      filterTabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+
+      let visibleCount = 0;
+      achievementCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  });
+
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>
