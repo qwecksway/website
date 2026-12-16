@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Services — AFASTECH</title>
+<meta name="description" content="AFASTECH Web Services Directory - Quick access to student portals, admissions, academic resources and institutional services.">
+<link rel="icon" href="assets/afastech-crest.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.services-search {
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.search-box {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.9rem 1.2rem;
+  border: 1.5px solid var(--forest-700);
+  border-radius: 3px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(179, 132, 31, 0.1);
+}
+
+.search-btn {
+  padding: 0.9rem 1.8rem;
+  background: var(--forest-700);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.search-btn:hover {
+  background: var(--forest-600);
+}
+
+.services-filter {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--forest-700);
+  background: white;
+  color: var(--forest-700);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--gold-500);
+  color: var(--gold-500);
+}
+
+.filter-btn.active {
+  background: var(--forest-700);
+  color: white;
+  border-color: var(--forest-700);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 1080px) {
+  .services-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+}
+
+.service-card {
+  background: white;
+  border: 1px solid var(--paper-200);
+  border-radius: 3px;
+  padding: 2rem;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  border-color: var(--gold-500);
+  box-shadow: 0 12px 24px rgba(179, 132, 31, 0.1);
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  font-size: 2.75rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--forest-700);
+  margin-bottom: 0.75rem;
+}
+
+.service-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-500);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.service-card p {
+  color: var(--forest-600);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+  font-size: 0.95rem;
+}
+
+.service-link {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  background: var(--forest-700);
+  color: white;
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.service-link:hover {
+  background: var(--gold-500);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  grid-column: 1 / -1;
+  color: var(--forest-700);
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.featured-services {
+  background: linear-gradient(135deg, var(--forest-700) 0%, var(--forest-600) 100%);
+  color: white;
+  padding: 2.5rem 2rem;
+  margin-bottom: 3rem;
+  border-radius: 3px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.featured-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.featured-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.featured-item a {
+  color: var(--gold-500);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.featured-item a:hover {
+  color: white;
+}
+</style>
+</head>
+<body data-page="services">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="announce-bar">
+    <div class="announce-track">
+      <span class="announce-copy">🎓 Admissions Open — <a href="admissions.html">Apply Now</a></span>
+      <span class="announce-copy" aria-hidden="true">🎓 Admissions Open — <a href="admissions.html" tabindex="-1">Apply Now</a></span>
+    </div>
+  </div>
+  <div class="container nav-row">
+    <a class="brand" href="index.html">
+      <img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest">
+      <span class="brand-text"><span class="brand-name">AFASTECH</span><span class="brand-sub">Afadjato Senior High Technical School</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-trigger" aria-label="Toggle About menu" aria-expanded="false" aria-controls="nav-about">
+        <span>About</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-about">
+        <div class="nav-menu">
+          <a href="about.html">History of the School</a>
+          <a href="about.html">Vision and Mission</a>
+          <a href="about.html">Core Values</a>
+          <a href="about.html">School Crest and Motto</a>
+          <a href="about.html">Headmistress's Message</a>
+          <a href="governance.html">School Leadership</a>
+          <a href="governance.html">Board of Governors</a>
+          <a href="governance.html">School Administration</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="about.html">School Profile</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Academics menu" aria-expanded="false" aria-controls="nav-academics">
+        <span>Academics</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-academics">
+        <div class="nav-menu">
+          <a href="academics-overview.html">Academic Overview</a>
+          <a href="programmes.html">Programmes</a>
+          <a href="departments.html">Departments</a>
+          <a href="academics-overview.html">Teaching and Learning</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+          <a href="academics-overview.html">Academic Regulations</a>
+          <a href="academics-overview.html">Examination and Assessment</a>
+          <a href="academics-overview.html">Student Academic Support</a>
+          <a href="academics-overview.html">Learning Resources</a>
+          <a href="academics-overview.html">Digital Learning</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Admissions menu" aria-expanded="false" aria-controls="nav-admissions">
+        <span>Admissions</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-admissions">
+        <div class="nav-menu">
+          <a href="admissions.html">Admission Overview</a>
+          <a href="admission-requirements.html">Admission Requirements</a>
+          <a href="admission-process.html">Application Process</a>
+          <a href="admissions.html">Online Application</a>
+          <a href="admissions.html">CSSPS Placement</a>
+          <a href="admissions.html">Prospectus</a>
+          <a href="admission-fees.html">School Fees and Approved Charges</a>
+          <a href="admissions.html">Frequently Asked Questions</a>
+          <a href="admissions.html">Admission Announcements</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Campus Life menu" aria-expanded="false" aria-controls="nav-campus">
+        <span>Campus Life</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-campus">
+        <div class="nav-menu">
+          <a href="campus.html">Campus Overview</a>
+          <a href="campus.html">Boarding Facilities</a>
+          <a href="campus.html">Classrooms</a>
+          <a href="campus.html">ICT Laboratory</a>
+          <a href="campus.html">Technical Workshops</a>
+          <a href="campus.html">Library</a>
+          <a href="campus.html">Sports and Recreation</a>
+          <a href="campus.html">Clubs and Societies</a>
+          <a href="campus.html">Student Welfare</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Governance menu" aria-expanded="false" aria-controls="nav-governance">
+        <span>Governance & Admin</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-governance">
+        <div class="nav-menu">
+          <a href="governance.html">School Board</a>
+          <a href="governance.html">Management</a>
+          <a href="governance.html">Headmistress</a>
+          <a href="governance.html">Assistant Headmaster</a>
+          <a href="governance.html">Heads of Department</a>
+          <a href="governance.html">Administrative Offices</a>
+          <a href="staff-directory.html">Staff Directory</a>
+          <a href="governance.html">School Policies</a>
+          <a href="governance.html">Official Documents</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle News & Media menu" aria-expanded="false" aria-controls="nav-news">
+        <span>News & Media</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-news">
+        <div class="nav-menu">
+          <a href="news.html">Latest News</a>
+          <a href="news.html">School Announcements</a>
+          <a href="events.html">Events Calendar</a>
+          <a href="news.html">Press Releases</a>
+          <a href="gallery.html">Photo Gallery</a>
+          <a href="gallery.html">Video Gallery</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="publications.html">School Publications</a>
+        </div>
+      </div>
+
+      <button class="nav-trigger" aria-label="Toggle Digital Services menu" aria-expanded="false" aria-controls="nav-services">
+        <span>Digital Services</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-services">
+        <div class="nav-menu">
+          <a href="services-directory.html">Services Directory</a>
+          <a href="portal-student.html">Student Portal</a>
+          <a href="portal-staff.html">Staff Portal</a>
+          <a href="admissions.html">Online Admissions</a>
+          <a href="academics-overview.html">Academic Calendar</a>
+          <a href="first-year-registration.html">Student Registration</a>
+          <a href="news.html">School Announcements</a>
+          <a href="academics-overview.html">Learning Resources</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-header" href="portal-student.html">Student Portal</a>
+      <a class="btn btn-outline btn-header" href="portal-staff.html">Staff Portal</a>
+      <a class="btn btn-primary btn-header" href="admissions.html">Apply Now</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <img class="hero-contours" src="assets/contours.svg" alt="" style="opacity:0.3;">
+    <div class="container" style="position:relative; z-index:2;">
+      <span class="breadcrumb"><a href="index.html">Home</a> / Digital Services</span>
+      <h1>Digital Services</h1>
+      <p>Quick access to AFASTECH's web services and digital platforms.</p>
+    </div>
+    <div class="page-hero-image-placeholder" role="img" aria-label="Image placeholder for digital services">
+      <span>Services image placeholder</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="featured-services">
+        <div class="featured-grid">
+          <div class="featured-item">
+            <span class="featured-icon">🎓</span>
+            <a href="portal-student.html">Student Portal</a>
+            <p style="font-size:0.85rem; margin-top:0.5rem;">Check results & manage account</p>
+          </div>
+          <div class="featured-item">
+            <span class="featured-icon">👨‍💼</span>
+            <a href="portal-staff.html">Staff Portal</a>
+            <p style="font-size:0.85rem; margin-top:0.5rem;">Access staff services</p>
+          </div>
+          <div class="featured-item">
+            <span class="featured-icon">📋</span>
+            <a href="admissions.html">Online Admissions</a>
+            <p style="font-size:0.85rem; margin-top:0.5rem;">Apply to AFASTECH</p>
+          </div>
+          <div class="featured-item">
+            <span class="featured-icon">📰</span>
+            <a href="news.html">Announcements</a>
+            <p style="font-size:0.85rem; margin-top:0.5rem;">Latest news & updates</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Web Services</span>
+        <h2>Explore Our Services</h2>
+        <p>Find and access AFASTECH's digital platforms, portals and institutional resources.</p>
+      </div>
+
+      <div class="services-search">
+        <div class="search-box">
+          <input type="text" id="service-search" class="search-input" placeholder="Search services by name or keyword..." aria-label="Search services">
+          <button class="search-btn">Search</button>
+        </div>
+      </div>
+
+      <div class="services-filter">
+        <button class="filter-btn active" data-filter="all">All Services</button>
+        <button class="filter-btn" data-filter="student">Student Services</button>
+        <button class="filter-btn" data-filter="staff">Staff Services</button>
+        <button class="filter-btn" data-filter="academic">Academic Resources</button>
+        <button class="filter-btn" data-filter="administrative">Administrative</button>
+      </div>
+
+      <div class="services-grid" id="services-grid">
+        <article class="service-card" data-category="student" data-keywords="portal account credentials access">
+          <span class="service-icon">🎓</span>
+          <span class="service-category">Student Services</span>
+          <h3>Student Portal</h3>
+          <p>Access your student account, check academic results, view admission status and manage personal information securely.</p>
+          <a href="portal-student.html" class="service-link">Access Portal →</a>
+        </article>
+
+        <article class="service-card" data-category="staff" data-keywords="portal account staff access dashboard">
+          <span class="service-icon">👨‍💼</span>
+          <span class="service-category">Staff Services</span>
+          <h3>Staff Portal</h3>
+          <p>Dedicated portal for AFASTECH staff with access to administrative tools, resources and institutional information.</p>
+          <a href="portal-staff.html" class="service-link">Access Portal →</a>
+        </article>
+
+        <article class="service-card" data-category="student" data-keywords="admissions apply online registration cssps">
+          <span class="service-icon">📋</span>
+          <span class="service-category">Student Services</span>
+          <h3>Online Admissions</h3>
+          <p>Apply to AFASTECH through our streamlined online admission system. Check requirements and begin your application.</p>
+          <a href="admissions.html" class="service-link">Apply Now →</a>
+        </article>
+
+        <article class="service-card" data-category="student" data-keywords="registration student first year enrollment">
+          <span class="service-icon">✍️</span>
+          <span class="service-category">Student Services</span>
+          <h3>Student Registration</h3>
+          <p>Register as a new student and complete enrollment procedures for the academic year.</p>
+          <a href="first-year-registration.html" class="service-link">Register →</a>
+        </article>
+
+        <article class="service-card" data-category="academic" data-keywords="calendar academic schedule timetable dates">
+          <span class="service-icon">📅</span>
+          <span class="service-category">Academic Resources</span>
+          <h3>Academic Calendar</h3>
+          <p>Official academic calendar with term dates, examination schedules and important academic dates for the year.</p>
+          <a href="academics-overview.html" class="service-link">View Calendar →</a>
+        </article>
+
+        <article class="service-card" data-category="administrative" data-keywords="announcements news updates notifications">
+          <span class="service-icon">📢</span>
+          <span class="service-category">Administrative</span>
+          <h3>School Announcements</h3>
+          <p>Latest announcements, official notices and important updates from the school administration.</p>
+          <a href="news.html" class="service-link">View Updates →</a>
+        </article>
+
+        <article class="service-card" data-category="academic" data-keywords="learning resources materials educational content">
+          <span class="service-icon">📚</span>
+          <span class="service-category">Academic Resources</span>
+          <h3>Learning Resources</h3>
+          <p>Access to academic materials, digital resources and educational content to support learning across all programmes.</p>
+          <a href="academics-overview.html" class="service-link">Browse Resources →</a>
+        </article>
+
+        <article class="service-card" data-category="administrative" data-keywords="contact support help inquiries assistance">
+          <span class="service-icon">📞</span>
+          <span class="service-category">Administrative</span>
+          <h3>Contact & Support</h3>
+          <p>Contact AFASTECH directly for inquiries, support or general information through phone, email or visit the campus.</p>
+          <a href="contact.html" class="service-link">Get Help →</a>
+        </article>
+      </div>
+
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <h3>No services found</h3>
+        <p>No services match your search criteria. Try different keywords or browse all services.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img class="brand-crest" src="assets/afastech-crest.jpg" alt="AFASTECH school crest"><span>AFASTECH</span></div>
+        <p style="color:var(--forest-100); max-width:32ch;">Knowledge, Integrity, Patriotism. Gbledi Gbogame, Hohoe Municipal, Volta Region, Ghana. Est. 1987.</p>
+        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tel:0248962693" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Call AFASTECH">📞</a>
+          <a href="mailto:afadjatoseniorhightech@gmail.com" style="color:var(--gold-500); text-decoration:none; font-size:0.85rem; padding:0.3rem 0.6rem; border:1px solid var(--forest-700); border-radius:3px;" title="Email AFASTECH">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Access</h5><ul>
+        <li><a href="services-directory.html">Services</a></li>
+        <li><a href="portal-student.html">Student Portal</a></li>
+        <li><a href="portal-staff.html">Staff Portal</a></li>
+        <li><a href="admissions.html">Apply Now</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Academics</h5><ul>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="academics-overview.html">Academic Calendar</a></li>
+        <li><a href="academics-overview.html">Learning Resources</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Information</h5><ul>
+        <li><a href="governance.html">Leadership</a></li>
+        <li><a href="campus.html">Campus</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="events.html">Events</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <span>© <span data-year></span> Afadjato Senior High Technical School. All rights reserved.</span>
+        <div style="display:flex; gap:1.2rem; font-size:0.85rem;">
+          <a href="about.html#leadership" style="color:var(--forest-100);">Leadership</a>
+          <a href="contact.html" style="color:var(--forest-100);">Contact</a>
+          <a href="#" style="color:var(--forest-100);">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('service-search');
+  const searchBtn = document.querySelector('.search-btn');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const serviceCards = document.querySelectorAll('.service-card');
+  const servicesGrid = document.getElementById('services-grid');
+  const emptyState = document.getElementById('empty-state');
+
+  function filterServices() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+    let visibleCount = 0;
+
+    serviceCards.forEach(card => {
+      const category = card.getAttribute('data-category');
+      const keywords = card.getAttribute('data-keywords');
+      const title = card.querySelector('h3').textContent.toLowerCase();
+      const description = card.querySelector('p').textContent.toLowerCase();
+
+      const matchesFilter = activeFilter === 'all' || category === activeFilter;
+      const matchesSearch = searchTerm === '' || 
+                           title.includes(searchTerm) || 
+                           description.includes(searchTerm) ||
+                           keywords.includes(searchTerm);
+
+      if (matchesFilter && matchesSearch) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      filterServices();
+    });
+  });
+
+  searchInput.addEventListener('input', filterServices);
+  searchBtn.addEventListener('click', filterServices);
+
+  searchInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') filterServices();
+  });
+
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>
