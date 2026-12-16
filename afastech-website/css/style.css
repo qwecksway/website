@@ -5158,6 +5158,141 @@ body[data-page="home"] #main .home-news .news-card::before {
   color: var(--white);
 }
 
+/* ADMISSIONS PAGE: ENHANCED PROGRESS TRACK */
+.progress-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 2rem 0 3rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(60, 115, 80, 0.03), rgba(179, 132, 31, 0.03));
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  flex-shrink: 0;
+  min-width: 100px;
+}
+
+.progress-step .dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--white);
+  color: var(--stone);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.progress-step.active .dot {
+  background: var(--forest-700);
+  border-color: var(--forest-700);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(18, 40, 28, 0.2);
+}
+
+.progress-step.done .dot {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--forest-900);
+  box-shadow: 0 2px 8px rgba(179, 132, 31, 0.2);
+}
+
+.progress-step .step-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--stone);
+  text-align: center;
+  max-width: 90px;
+  line-height: 1.2;
+}
+
+.progress-step.active .step-label {
+  color: var(--forest-700);
+  font-weight: 600;
+}
+
+.progress-step.done .step-label {
+  color: var(--gold-600);
+  font-weight: 600;
+}
+
+.progress-connector {
+  width: 32px;
+  height: 2px;
+  background: var(--line);
+  margin: 0 0.4rem;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+  position: relative;
+  top: -15px;
+}
+
+.progress-step.done ~ .progress-connector {
+  background: var(--gold-500);
+}
+
+@media (max-width: 1080px) {
+  .progress-track {
+    gap: 0;
+    padding: 1.2rem;
+  }
+  
+  .progress-step {
+    min-width: 80px;
+  }
+  
+  .progress-step .dot {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  
+  .progress-step .step-label {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .progress-track {
+    gap: 0;
+    padding: 1rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  
+  .progress-step {
+    min-width: 70px;
+  }
+  
+  .progress-step .dot {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+  
+  .progress-connector {
+    width: 24px;
+    margin: 0 0.2rem;
+  }
+  
+  .progress-step .step-label {
+    font-size: 0.6rem;
+  }
+}
+
 .home-gallery .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
